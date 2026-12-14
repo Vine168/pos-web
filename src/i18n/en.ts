@@ -516,6 +516,10 @@ const en = {
     accepted: 'QR {number} sent to the kitchen',
     collapsed: '{n} new QR order | {n} new QR orders',
     rejectNeedsPin: 'Rejecting cancels the order. A manager PIN is needed next.',
+    change: 'change',
+    unpaid: 'unpaid',
+    rejectManager: 'Rejecting cancels the order. The customer sees the reason on their phone.',
+    acceptWithout: 'Accept without the missing item instead',
   },
   more: {
     title: 'More',
