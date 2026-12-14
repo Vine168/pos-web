@@ -16,7 +16,7 @@ import type {
   SyncResult,
   Translated,
 } from '@/api/types'
-import { db, type LocalOrder, type LocalPayment } from '@/db'
+import { db, plain, type LocalOrder, type LocalPayment } from '@/db'
 import { calculateTotals } from '@/core/pricing'
 import { applyRounding, usdCentsToKhr } from '@/core/money'
 import { useDevice } from './device'
@@ -117,7 +117,7 @@ export const useOrders = defineStore('orders', () => {
       local_payments: pendingHere ? existing?.local_payments : [],
       local_number: existing?.local_number ?? null,
     }
-    await db.orders.put(local)
+    await db.orders.put(plain(local))
     put(local)
   }
 
@@ -292,7 +292,7 @@ export const useOrders = defineStore('orders', () => {
       local_payments: existing?.local_payments ?? [],
       local_number: existing?.local_number ?? localNumber ?? null,
     }
-    await db.orders.put(local)
+    await db.orders.put(plain(local))
     put(local)
     return local
   }
@@ -348,7 +348,7 @@ export const useOrders = defineStore('orders', () => {
     }
     const r = results[0]!
     if (r.status >= 200 && r.status < 300) {
-      if (op === 'refund.create') await fetch(orderId)
+      if (op === 'refund.create') await fetch(orderId).catch(() => null)
       else await applyServer(r.data as Order)
       return { order: get(orderId)!, confirmed: true, error: null }
     }
@@ -366,7 +366,7 @@ export const useOrders = defineStore('orders', () => {
         local_payments: [...(existing.local_payments ?? []).filter((p) => p.id !== input.id), record],
         updated_at: new Date().toISOString(),
       }
-      await db.orders.put(updated)
+      await db.orders.put(plain(updated))
       put(updated)
     }
     const v = get(orderId)
@@ -377,7 +377,8 @@ export const useOrders = defineStore('orders', () => {
       label: { display_number: v?.displayNumber, total_usd_cents: local.applied_usd_cents, method: input.method },
     })
     if (result && result.status >= 200 && result.status < 300) {
-      await fetch(orderId)
+      // The payment is done; a failed refresh only means the screen updates later.
+      await fetch(orderId).catch(() => null)
       return { confirmed: true, error: null }
     }
     if (result) {
@@ -385,7 +386,7 @@ export const useOrders = defineStore('orders', () => {
       const again = byId.value.get(orderId)
       if (again) {
         const updated = { ...again, local_payments: (again.local_payments ?? []).filter((p) => p.id !== input.id) }
-        await db.orders.put(updated)
+        await db.orders.put(plain(updated))
         put(updated)
       }
       return { confirmed: false, error: toApiError(result) }

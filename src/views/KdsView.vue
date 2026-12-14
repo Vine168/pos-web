@@ -141,6 +141,9 @@ function enableSound() {
         <span role="tab" aria-selected="true" class="flex h-[52px] items-center rounded-control bg-kds-text px-5 text-[18px] font-semibold text-kds-bg">{{ t('kds.allStations') }}</span>
       </div>
       <span class="flex-1" />
+      <button v-if="!soundOn" type="button" class="flex h-[52px] items-center gap-2 rounded-control border-2 border-kds-late px-4 text-[16px] font-semibold text-kds-late" @click="enableSound">
+        <Icon name="bell" :size="18" />{{ t('kds.tapToStart') }}
+      </button>
       <span class="num text-[18px] text-kds-muted">{{ t('kds.openAvg', { n: visible.length, m: avg }) }}</span>
       <span class="inline-flex h-10 items-center gap-2 rounded-pill bg-kds-raised px-3.5 text-[16px] font-semibold">
         <span class="size-2.5 rounded-full" :class="offline ? 'bg-kds-late' : 'bg-kds-ready'" />{{ offline ? t('status.offline') : t('connection.online') }}
@@ -159,9 +162,6 @@ function enableSound() {
       </div>
       <button type="button" class="h-[52px] rounded-control bg-kds-raised px-5 text-[18px] font-semibold" @click="load">{{ t('common.retry') }}</button>
     </div>
-    <button v-if="!soundOn" type="button" class="mx-6 mt-4 flex h-12 items-center gap-2 self-start rounded-control bg-kds-raised px-4 text-[16px] font-semibold" @click="enableSound">
-      <Icon name="bell" :size="18" />{{ t('kds.tapToStart') }}
-    </button>
 
     <div v-if="visible.length === 0" class="flex flex-1 flex-col items-center justify-center gap-3 text-center">
       <Icon name="check-circle" :size="64" class="text-kds-ready" />

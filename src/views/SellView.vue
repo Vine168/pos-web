@@ -17,6 +17,7 @@ import { tr } from '@/i18n'
 import { useCart, type CartLine } from '@/stores/cart'
 import { useCustomerDisplay } from '@/stores/customerDisplay'
 import { useDevice } from '@/stores/device'
+import { useOrders } from '@/stores/orders'
 import { useToast } from '@/stores/toast'
 
 /** POS-Sell: search + scan, category chips, 4-column product grid, 392px cart. */
@@ -30,6 +31,16 @@ const search = ref<HTMLInputElement>()
 const sheet = ref<{ product: Product; line: CartLine | null } | null>(null)
 const refreshing = ref(false)
 const cfd = useCustomerDisplay()
+const orders = useOrders()
+
+// The cart's order was paid or voided elsewhere (or before a crash): start a new one.
+watch(
+  () => (cart.state.existing ? orders.get(cart.state.id)?.status : null),
+  (status) => {
+    if (status === 'paid' || status === 'voided' || status === 'refunded') cart.newOrder()
+  },
+  { immediate: true },
+)
 
 // The customer display follows the cart while staff sell (lightly debounced).
 let cfdTimer: ReturnType<typeof setTimeout> | undefined

@@ -53,7 +53,14 @@ onMounted(async () => {
     await orders.fetch(id.value).catch(() => null)
     loading.value = false
   }
-  if (order.value) cfd.order(order.value)
+  // Already paid (e.g. confirmed while away): nothing to take, show the result.
+  const o = order.value
+  if (o && o.status === 'paid' && o.dueCents === 0) {
+    if (cart.state.id === o.id) cart.newOrder()
+    void router.replace({ name: 'done', params: { id: o.id } })
+    return
+  }
+  if (o) cfd.order(o)
 })
 
 const paidSoFar = computed(() => (order.value ? order.value.paidCents : 0))

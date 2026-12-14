@@ -83,8 +83,16 @@ export async function kvGet<T>(key: string, database: PosDatabase = db): Promise
   return (await database.kv.get(key))?.value as T | undefined
 }
 
+/**
+ * A plain copy for IndexedDB: Vue's reactive proxies can't be stored
+ * (DataCloneError). Everything we store is JSON data.
+ */
+export function plain<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T
+}
+
 export async function kvSet(key: string, value: unknown, database: PosDatabase = db): Promise<void> {
-  await database.kv.put({ key, value: JSON.parse(JSON.stringify(value)) as unknown })
+  await database.kv.put({ key, value: plain(value) })
 }
 
 export async function kvDelete(key: string, database: PosDatabase = db): Promise<void> {

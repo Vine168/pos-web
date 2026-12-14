@@ -41,6 +41,14 @@ const title = computed(() => {
   if (result.value?.method === 'khqr') return t('done.paidKhqr', { amount })
   return t('done.paid', { amount })
 })
+/** Opened later (no result on this device): the methods the order was paid with. */
+const paidWith = computed(() => {
+  const methods = new Set([
+    ...(order.value?.server?.payments ?? []).filter((p) => p.status === 'confirmed').map((p) => p.method),
+    ...(order.value?.localPayments ?? []).map((p) => p.method),
+  ])
+  return [...methods].map((m) => t(`method.${m}`)).join(' + ')
+})
 const countdown = ref<number | null>(null)
 let timer: ReturnType<typeof setInterval> | undefined
 
@@ -89,7 +97,7 @@ function newOrder() {
         </span>
       </div>
       <div v-else class="flex flex-col gap-1 rounded-modal bg-success-soft px-6 py-5">
-        <span class="font-semibold text-success-text">{{ t('khqr.paidTitle') }}</span>
+        <span class="font-semibold text-success-text">{{ result ? t('khqr.paidTitle') : t('receipt.paidBy', { method: paidWith }) }}</span>
         <span class="num text-[48px] leading-tight font-bold text-success-deep">{{ formatUsd(order?.totalCents ?? 0) }}</span>
         <span v-if="result?.confirmedAt" class="num text-[14px] text-success-text">{{ t('khqr.confirmedAt', { time: formatTime(result.confirmedAt) }) }}</span>
       </div>

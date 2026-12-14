@@ -56,7 +56,7 @@ async function lock() {
   <div class="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-5 min-[700px]:px-7">
     <span class="text-[24px] font-bold">{{ t('more.title') }}</span>
 
-    <div class="grid grid-cols-1 items-start gap-4 min-[700px]:grid-cols-2">
+    <div class="grid grid-cols-1 items-start gap-4" :class="!waiter && 'min-[700px]:grid-cols-2'">
       <section class="flex flex-col gap-3 rounded-card border border-line-default bg-bg-surface p-5">
         <span class="text-[13px] font-semibold text-ink-500">{{ t('more.device') }}</span>
         <div class="flex flex-col gap-0.5">

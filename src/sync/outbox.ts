@@ -6,7 +6,7 @@
  *  - order is kept per order / shift: a refused change blocks the ones after it;
  *  - network errors and 5xx retry with backoff; 4xx needs a person (sync log).
  */
-import type { PosDatabase, OutboxEntry } from '@/db'
+import { plain, type PosDatabase, type OutboxEntry } from '@/db'
 import type { SyncOperation, SyncResult } from '@/api/types'
 
 export interface SyncTransport {
@@ -68,8 +68,8 @@ export class Outbox {
       op: input.op,
       order_id: input.order_id ?? null,
       shift_id: input.shift_id ?? null,
-      data: input.data,
-      label: input.label ?? null,
+      data: plain(input.data),
+      label: input.label ? plain(input.label) : null,
       created_at: new Date(this.now()).toISOString(),
       attempts: 0,
       state: 'pending',
@@ -289,7 +289,7 @@ export class Outbox {
         state: 'pending',
         error: null,
         next_attempt_at: 0,
-        ...(data ? { data } : {}),
+        ...(data ? { data: plain(data) } : {}),
       })
       const followers = entry.order_id
         ? await this.db.outbox.where('order_id').equals(entry.order_id).toArray()
