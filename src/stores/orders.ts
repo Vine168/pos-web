@@ -305,7 +305,7 @@ export const useOrders = defineStore('orders', () => {
     const data: SaveOrderInput = { ...rest, version: !pending && previous?.server ? previous.server.version : null }
     const local = await storeDraft(data)
     const v = view(local)
-    const { result } = await sync.submit({
+    const { seq, result } = await sync.submit({
       op: 'order.save',
       order_id: rest.id,
       data: data as unknown as Record<string, unknown>,
@@ -313,6 +313,13 @@ export const useOrders = defineStore('orders', () => {
     })
     if (result && result.status >= 200 && result.status < 300) {
       return { order: get(rest.id)!, confirmed: true, error: null }
+    }
+    if (result) {
+      // Refused while staff are at the cart: they fix it and save again, so the
+      // refused copy must not stay queued (it would hold the next save back).
+      await sync.outbox.discard(seq)
+      await sync.refreshCounts()
+      if (previous?.server) await applyServer(previous.server)
     }
     return { order: get(rest.id)!, confirmed: false, error: result ? toApiError(result) : null }
   }

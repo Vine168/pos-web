@@ -145,6 +145,28 @@ describe('outbox', () => {
     expect(server.payments.size).toBe(1)
   })
 
+  it('removes only refused changes, and releases what they held back', async () => {
+    const box = outbox()
+    server.refuse = (op) => (op.op === 'order.save' && op.data.id === 'bad' ? { index: 0, op: op.op, status: 422, code: 'ITEM_SOLD_OUT', message: 'Sold out' } : null)
+    server.mode = 'network'
+    const pendingSeq = await box.enqueue(sale('later'))
+    expect(await box.discard(pendingSeq)).toBe(false) // still waiting: may yet reach the server
+    server.mode = 'ok'
+    await box.flush()
+
+    const failedSeq = (await box.submit(sale('bad'))).seq
+    // Saved again from the cart: queued behind the refused one.
+    server.refuse = null
+    const again = await box.enqueue({ ...sale('bad'), data: { id: 'bad', items: [] } })
+    expect((await db.outbox.get(again))!.state).toBe('blocked')
+
+    expect(await box.discard(failedSeq)).toBe(true)
+    expect((await db.outbox.get(again))!.state).toBe('pending')
+    await box.flush()
+    expect(await db.outbox.count()).toBe(0)
+    expect(server.orders.get('bad')!.items).toEqual([])
+  })
+
   it('backs off after network errors but a forced flush retries now', async () => {
     const box = outbox()
     server.mode = 'serverError'

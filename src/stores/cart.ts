@@ -79,20 +79,23 @@ export const useCart = defineStore('cart', () => {
     }
   }
 
-  /** Live totals: same maths as the server, from the cached catalog. */
-  const preview = computed<OrderView>(() => {
+  /** The cart priced like the server will, optionally with other input (e.g. a discount being chosen). */
+  function previewWith(extra: Partial<SaveOrderInput> = {}): OrderView {
     const orders = useOrders()
     const server = orders.byId.get(state.value.id)?.server ?? null
     return orders.view({
       id: state.value.id,
       server,
-      draft: toInput(),
+      draft: toInput(extra),
       created_at: state.value.openedAt,
       updated_at: state.value.openedAt,
       business_date: null,
       local_payments: [],
     })
-  })
+  }
+
+  /** Live totals: same maths as the server, from the cached catalog. */
+  const preview = computed<OrderView>(() => previewWith())
 
   const itemCount = computed(() => state.value.lines.reduce((a, l) => a + l.qty, 0))
   const unsentCount = computed(() => state.value.lines.filter((l) => !l.sent).reduce((a, l) => a + l.qty, 0))
@@ -201,6 +204,7 @@ export const useCart = defineStore('cart', () => {
     state,
     restored,
     preview,
+    previewWith,
     itemCount,
     unsentCount,
     isEmpty,

@@ -90,3 +90,23 @@
 @utility animate-shake {
   animation: shake 0.45s both;
 }
+
+/* Printing: only the paper (receipt, kitchen ticket, shift report). 80mm roll. */
+#print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+
+  body > *:not(#print-root) {
+    display: none !important;
+  }
+
+  #print-root {
+    display: block;
+  }
+}

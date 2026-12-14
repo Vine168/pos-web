@@ -280,9 +280,25 @@ export interface Shift {
   variance_total_usd_cents: number | null
   exchange_rate: number | null
   variance_note: string | null
+  /** Drawer breakdown (pos-backend ShiftCash::summary). Missing on a shift opened offline. */
+  cash_summary?: ShiftCashSummary
   opened_at: string
   closed_at: string | null
   [key: string]: unknown
+}
+
+export interface CashAmount {
+  usd_cents: number
+  khr: number
+}
+
+export interface ShiftCashSummary {
+  cash_sales: CashAmount
+  cash_refunds: CashAmount
+  cash_in: CashAmount
+  cash_out: CashAmount
+  other_payments: { method: PaymentMethod; usd_cents: number; count: number }[]
+  orders: number
 }
 
 export interface KitchenTicketItem {

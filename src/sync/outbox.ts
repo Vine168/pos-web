@@ -302,4 +302,28 @@ export class Outbox {
     })
     this.hooks.changed?.()
   }
+
+  /**
+   * Remove a change the server refused (staff fixed it another way, or saved
+   * the order again from the cart). What it was holding back is released.
+   * Only failed entries can be removed: anything else may still reach the server.
+   */
+  async discard(seq: number): Promise<boolean> {
+    const entry = await this.db.outbox.get(seq)
+    if (!entry || entry.state !== 'failed') return false
+    await this.db.transaction('rw', this.db.outbox, async () => {
+      await this.db.outbox.delete(seq)
+      const related = entry.order_id
+        ? await this.db.outbox.where('order_id').equals(entry.order_id).sortBy('seq')
+        : entry.shift_id
+          ? await this.db.outbox.where('shift_id').equals(entry.shift_id).sortBy('seq')
+          : []
+      for (const f of related) {
+        if (f.state === 'failed') break
+        if (f.state === 'blocked') await this.db.outbox.update(f.seq!, { state: 'pending', next_attempt_at: 0 })
+      }
+    })
+    this.hooks.changed?.()
+    return true
+  }
 }

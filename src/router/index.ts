@@ -9,12 +9,12 @@ export const router = createRouter({
   routes: [
     { path: '/pair', name: 'pair', component: () => import('@/views/PairView.vue') },
     { path: '/lock', name: 'lock', component: () => import('@/views/LockView.vue') },
-    { path: '/shift/open', name: 'shift-open', component: () => import('@/views/OpenShiftView.vue') },
     {
       path: '/',
       component: PosLayout,
       children: [
         { path: '', redirect: { name: 'sell' } },
+        { path: 'shift/open', name: 'shift-open', component: () => import('@/views/OpenShiftView.vue'), meta: { section: 'shift' } },
         { path: 'sell', name: 'sell', component: () => import('@/views/SellView.vue'), meta: { section: 'sell', needsShift: true } },
         { path: 'pay/:id', name: 'pay', component: () => import('@/views/PayView.vue'), meta: { section: 'sell', needsShift: true } },
         { path: 'done/:id', name: 'done', component: () => import('@/views/DoneView.vue'), meta: { section: 'sell' } },
