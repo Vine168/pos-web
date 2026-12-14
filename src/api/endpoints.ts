@@ -18,6 +18,8 @@ import type {
   SyncResult,
   TaxDocument,
   TenantSettings,
+  DeviceSetupStart,
+  DeviceType,
 } from './types'
 
 /** Thin wrappers around pos-backend /api/v1. Every call goes through `http` (tokens, errors). */
@@ -25,6 +27,22 @@ export const api = {
   async pair(code: string) {
     const { data } = await http.post<{ token: string; device: Device; branch: Branch; tenant: TenantSettings }>('/devices/pair', {
       code,
+      app_version: __APP_VERSION__,
+      platform: navigator.userAgent.slice(0, 64),
+    })
+    return data
+  },
+
+  /** Owner / manager sign-in on the device (phone or email + password) → single-use setup token. */
+  async setupSignIn(login: string, password: string) {
+    const { data } = await http.post<DeviceSetupStart>('/devices/setup/sign-in', { login, password })
+    return data
+  },
+
+  /** Creates this device in a branch with the setup token → device token (like pairing). */
+  async setupDevice(body: { setup_token: string; branch_id: number; type: DeviceType; name: string }) {
+    const { data } = await http.post<{ token: string; device: Device; branch: Branch; tenant: TenantSettings }>('/devices/setup', {
+      ...body,
       app_version: __APP_VERSION__,
       platform: navigator.userAgent.slice(0, 64),
     })

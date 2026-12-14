@@ -13,7 +13,7 @@ export type KitchenStatus = 'pending' | 'sent' | 'preparing' | 'ready' | 'served
 export type PaymentMethod = 'cash' | 'khqr' | 'card' | 'other'
 export type PaymentStatus = 'pending' | 'confirmed' | 'failed' | 'expired'
 export type StaffRole = 'manager' | 'cashier' | 'waiter' | 'kitchen'
-export type DeviceType = 'pos' | 'kitchen' | 'customer_display'
+export type DeviceType = 'pos' | 'kitchen' | 'customer_display' | 'waiter'
 export type Module = 'core' | 'cafe' | 'restaurant' | 'retail' | 'qr_menu'
 
 export interface TenantSettings {
@@ -460,4 +460,14 @@ export interface OrderSummary {
   paid_usd_cents: number
   due_usd_cents: number
   updated_at: string | null
+}
+
+/** POST /devices/setup/sign-in: an owner / manager starts setting this device up. */
+export interface DeviceSetupStart {
+  setup_token: string
+  expires_in: number
+  user: { name: string }
+  tenant: { name: string }
+  branches: { id: number; name: string; devices_count: number }[]
+  device_types: DeviceType[]
 }

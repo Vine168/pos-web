@@ -82,7 +82,7 @@ function startRealtime(): void {
 
   const forRegister = () => {
     const session = useSession()
-    return device.device?.type === 'pos' && !!session.token && session.staff?.role !== 'kitchen'
+    return (device.device?.type === 'pos' || device.device?.type === 'waiter') && !!session.token && session.staff?.role !== 'kitchen'
   }
 
   bus.on('order.created', ({ order }) => {
@@ -90,7 +90,7 @@ function startRealtime(): void {
     void useOrders()
       .onRemoteChange(order.id, order.version)
       .then(() => {
-        if (order.source === 'qr' && order.status === 'open' && order.device_id === null && useSession().staff?.role !== 'waiter') useQr().arrived(order.id)
+        if (order.source === 'qr' && order.status === 'open' && order.device_id === null && !useSession().waiterMode) useQr().arrived(order.id)
       })
   })
   bus.on('order.updated', ({ order }) => {

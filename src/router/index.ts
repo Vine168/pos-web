@@ -56,8 +56,8 @@ export function home(): RouteLocationRaw {
   if (type === 'kitchen') return { name: 'kds' }
   if (type === 'customer_display') return { name: 'cfd' }
   if (!session.staff) return { name: 'lock' }
-  if (session.staff.role === 'waiter') return { name: 'waiter' }
   if (session.staff.role === 'kitchen') return { name: 'kds' }
+  if (session.waiterMode) return { name: 'waiter' }
   return useShift().isOpen ? { name: 'sell' } : { name: 'shift-open' }
 }
 
@@ -85,7 +85,7 @@ router.beforeEach((to) => {
   const role = session.staff.role
   if (role === 'kitchen') return to.name === 'kds' ? true : { name: 'kds' }
   if (to.name === 'kds') return home()
-  if (role === 'waiter') return to.meta.waiter ? true : { name: 'waiter' }
+  if (session.waiterMode) return to.meta.waiter ? true : { name: 'waiter' }
 
   if (to.name === 'shift-open') return shift.isOpen ? { name: 'sell' } : true
   if (to.meta.needsShift && !shift.isOpen) return { name: 'shift-open' }

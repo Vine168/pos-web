@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref, shallowRef } from 'vue'
 import { api } from '@/api/endpoints'
-import type { Bootstrap, Module, ModifierGroup, Product, StockLevel } from '@/api/types'
+import type { Bootstrap, DeviceType, Module, ModifierGroup, Product, StockLevel } from '@/api/types'
 import { kvDelete, kvGet, kvSet } from '@/db'
 import { DEFAULT_ROUNDING } from '@/core/money'
 
@@ -69,8 +69,18 @@ export const useDevice = defineStore('device', () => {
 
   async function pair(code: string): Promise<void> {
     const result = await api.pair(code.trim())
-    token.value = result.token
-    localStorage.setItem(TOKEN_KEY, result.token)
+    await adopt(result.token)
+  }
+
+  /** Device setup by an owner / manager sign-in (ONB-Device) instead of a pairing code. */
+  async function setUp(body: { setup_token: string; branch_id: number; type: DeviceType; name: string }): Promise<void> {
+    const result = await api.setupDevice(body)
+    await adopt(result.token)
+  }
+
+  async function adopt(newToken: string): Promise<void> {
+    token.value = newToken
+    localStorage.setItem(TOKEN_KEY, newToken)
     await refresh(true)
   }
 
@@ -142,6 +152,7 @@ export const useDevice = defineStore('device', () => {
     tableName,
     load,
     pair,
+    setUp,
     refresh,
     setStock,
     forget,

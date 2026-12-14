@@ -27,6 +27,8 @@ export const useSession = defineStore('session', () => {
 
   const signedIn = computed(() => !!staff.value)
   const isManager = computed(() => staff.value?.role === 'manager')
+  /** Phone screens: waiters anywhere, and everyone (but kitchen staff) on a waiter device. */
+  const waiterMode = computed(() => staff.value?.role === 'waiter' || (useDevice().device?.type === 'waiter' && staff.value?.role !== 'kitchen'))
 
   async function restore(): Promise<void> {
     const id = await kvGet<number>(CURRENT_KEY)
@@ -96,5 +98,5 @@ export const useSession = defineStore('session', () => {
     await lock()
   }
 
-  return { staff, token, signedIn, isManager, restore, signIn, lock, signOut, sessionEnded }
+  return { staff, token, signedIn, isManager, waiterMode, restore, signIn, lock, signOut, sessionEnded }
 })
