@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Product } from '@/api/types'
 import Btn from '@/components/ui/Btn.vue'
@@ -15,6 +15,7 @@ import { useCatalog } from '@/composables/useCatalog'
 import { useViewport } from '@/composables/useViewport'
 import { tr } from '@/i18n'
 import { useCart, type CartLine } from '@/stores/cart'
+import { useCustomerDisplay } from '@/stores/customerDisplay'
 import { useDevice } from '@/stores/device'
 import { useToast } from '@/stores/toast'
 
@@ -28,6 +29,19 @@ const { phone } = useViewport()
 const search = ref<HTMLInputElement>()
 const sheet = ref<{ product: Product; line: CartLine | null } | null>(null)
 const refreshing = ref(false)
+const cfd = useCustomerDisplay()
+
+// The customer display follows the cart while staff sell (lightly debounced).
+let cfdTimer: ReturnType<typeof setTimeout> | undefined
+watch(
+  () => cart.preview,
+  (view) => {
+    clearTimeout(cfdTimer)
+    cfdTimer = setTimeout(() => cfd.order(view), 150)
+  },
+  { immediate: true },
+)
+onBeforeUnmount(() => clearTimeout(cfdTimer))
 
 function pick(p: Product) {
   if (catalog.soldOut(p)) return

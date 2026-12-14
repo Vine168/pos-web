@@ -10,7 +10,7 @@ import StatusBadge from '@/components/ui/StatusBadge.vue'
 import { formatUsd } from '@/core/money'
 import { formatTime } from '@/core/format'
 import type { OutboxEntry } from '@/db'
-import { useOrders } from '@/stores/orders'
+import { plainNumber, useOrders } from '@/stores/orders'
 import { useSync } from '@/stores/sync'
 import { useToast } from '@/stores/toast'
 import { newPriceData } from '@/sync/priceMismatch'
@@ -38,7 +38,7 @@ watch(() => [sync.pending, sync.failed, sync.blocked, sync.syncing], load)
 
 function number(e: OutboxEntry): string {
   const local = e.order_id ? orders.get(e.order_id) : null
-  const n = e.label?.display_number ?? local?.displayNumber
+  const n = plainNumber(e.label?.display_number) ?? local?.displayNumber
   return n ? `#${n}` : t(`more.op.${e.op}`)
 }
 function total(e: OutboxEntry): string {

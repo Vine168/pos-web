@@ -70,6 +70,11 @@ export interface OrderView {
 
 export class ApprovalNeedsOnline extends Error {}
 
+/** "#047" → "047": screens add their own "#" (or "QR #"). */
+export function plainNumber(n: string | null | undefined): string | null {
+  return n ? n.replace(/^#/, '') : null
+}
+
 export interface SaveOutcome {
   order: OrderView
   /** The server answered (false = queued offline, still safe). */
@@ -166,7 +171,7 @@ export const useOrders = defineStore('orders', () => {
       const due = Math.max(0, s.due_usd_cents - localPaid)
       return {
         id: s.id,
-        displayNumber: s.display_number,
+        displayNumber: plainNumber(s.display_number),
         status: localPaid > 0 && due === 0 ? 'paid' : s.status,
         source: s.source,
         type: s.type,
@@ -239,7 +244,7 @@ export const useOrders = defineStore('orders', () => {
     const due = Math.max(0, totals.totalCents - serverPaid - localPaid)
     return {
       id: local.id,
-      displayNumber: s?.display_number ?? local.local_number ?? null,
+      displayNumber: plainNumber(s?.display_number ?? local.local_number ?? null),
       status: due === 0 && totals.totalCents > 0 && localPaid + serverPaid > 0 ? 'paid' : (s?.status ?? (draft.send_to_kitchen ? 'sent' : 'open')),
       source: s?.source ?? 'pos',
       type: draft.type ?? s?.type ?? 'takeaway',
