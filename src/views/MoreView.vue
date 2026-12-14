@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import Btn from '@/components/ui/Btn.vue'
 import Icon from '@/components/ui/Icon.vue'
 import StatusBadge from '@/components/ui/StatusBadge.vue'
@@ -16,6 +16,9 @@ import { useToast } from '@/stores/toast'
 /** More: this device's settings and tools (language, sync log, menu, printing, customer display, lock). */
 const { t } = useI18n()
 const router = useRouter()
+const route = useRoute()
+/** The waiter phone shows the same screen without printing and the customer display. */
+const waiter = computed(() => !!route.meta.waiter)
 const device = useDevice()
 const session = useSession()
 const settings = useSettings()
@@ -50,10 +53,10 @@ async function lock() {
 </script>
 
 <template>
-  <div class="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto px-7 py-5">
+  <div class="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-5 min-[700px]:px-7">
     <span class="text-[24px] font-bold">{{ t('more.title') }}</span>
 
-    <div class="grid grid-cols-2 items-start gap-4">
+    <div class="grid grid-cols-1 items-start gap-4 min-[700px]:grid-cols-2">
       <section class="flex flex-col gap-3 rounded-card border border-line-default bg-bg-surface p-5">
         <span class="text-[13px] font-semibold text-ink-500">{{ t('more.device') }}</span>
         <div class="flex flex-col gap-0.5">
@@ -80,7 +83,7 @@ async function lock() {
         </div>
         <span class="text-[13px] text-ink-500">{{ t('more.neverDeleted') }}</span>
         <div class="flex flex-wrap gap-2.5">
-          <Btn icon="list" @click="router.push({ name: 'sync-log' })">{{ t('more.syncLog') }}</Btn>
+          <Btn icon="list" @click="router.push({ name: waiter ? 'waiter-sync' : 'sync-log' })">{{ t('more.syncLog') }}</Btn>
           <Btn icon="sync" :loading="sync.syncing" :disabled="!sync.online" @click="sync.flush(true)">{{ t('more.syncNow') }}</Btn>
         </div>
       </section>
@@ -92,7 +95,7 @@ async function lock() {
         <Btn icon="download" class="self-start" :loading="device.refreshing" :disabled="!sync.online" @click="refreshMenu">{{ t('more.refreshMenu') }}</Btn>
       </section>
 
-      <section class="flex flex-col gap-3 rounded-card border border-line-default bg-bg-surface p-5">
+      <section v-if="!waiter" class="flex flex-col gap-3 rounded-card border border-line-default bg-bg-surface p-5">
         <span class="text-[13px] font-semibold text-ink-500">{{ t('more.printer') }}</span>
         <label class="flex min-h-12 cursor-pointer items-center gap-3">
           <input v-model="settings.settings.autoPrintReceipt" type="checkbox" class="size-[22px] accent-brand-600" />
@@ -104,7 +107,7 @@ async function lock() {
         <span class="text-[13px] text-ink-500">{{ t('more.printerHelp') }}</span>
       </section>
 
-      <section class="flex flex-col gap-3 rounded-card border border-line-default bg-bg-surface p-5">
+      <section v-if="!waiter" class="flex flex-col gap-3 rounded-card border border-line-default bg-bg-surface p-5">
         <span class="text-[13px] font-semibold text-ink-500">{{ t('more.customerDisplay') }}</span>
         <span class="text-[14px]">{{ t('more.customerDisplayHelp') }}</span>
         <Btn icon="monitor" class="self-start" @click="openDisplay">{{ t('more.openDisplay') }}</Btn>

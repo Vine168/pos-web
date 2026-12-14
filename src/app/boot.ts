@@ -90,11 +90,16 @@ function startRealtime(): void {
     void useOrders()
       .onRemoteChange(order.id, order.version)
       .then(() => {
-        if (order.source === 'qr' && order.status === 'open' && order.device_id === null) useQr().arrived(order.id)
+        if (order.source === 'qr' && order.status === 'open' && order.device_id === null && useSession().staff?.role !== 'waiter') useQr().arrived(order.id)
       })
   })
   bus.on('order.updated', ({ order }) => {
     if (forRegister()) void useOrders().onRemoteChange(order.id, order.version)
+  })
+  bus.on('kitchen.updated', (payload) => {
+    // Lines moved on the kitchen display (ready / served): refresh the order we hold.
+    const id = (payload.order as { id?: string } | undefined)?.id
+    if (forRegister() && id && useOrders().get(id)) void useOrders().fetch(id)
   })
   bus.on('payment.confirmed', ({ payment }) => {
     if (forRegister()) void useOrders().fetch(payment.order_id)

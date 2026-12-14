@@ -12,10 +12,10 @@ import Icon from '@/components/ui/Icon.vue'
 import Modal from '@/components/ui/Modal.vue'
 import StatusBadge from '@/components/ui/StatusBadge.vue'
 import KitchenLineBadge from '@/components/tables/KitchenLineBadge.vue'
-import type { IconName } from '@/components/ui/icons'
+import TableTile, { TABLE_SWATCH, tableStateLabel } from '@/components/tables/TableTile.vue'
 import { useNow } from '@/composables/useNow'
 import { formatKhr, formatUsd } from '@/core/money'
-import { TABLE_STATES, type TableState } from '@/core/tables'
+import { TABLE_STATES } from '@/core/tables'
 import { tr } from '@/i18n'
 import { useCart } from '@/stores/cart'
 import { useDevice } from '@/stores/device'
@@ -57,15 +57,6 @@ const serviceRate = computed(() => {
   const bp = ticket.value?.server?.service_charge_bp ?? device.tenant?.service_charge_bp ?? 0
   return `${(bp / 100).toLocaleString('en-US', { maximumFractionDigits: 2 })}%`
 })
-
-const look: Record<TableState, { box: string; text: string; icon: IconName | null }> = {
-  free: { box: 'bg-bg-surface border-line-strong', text: 'text-ink-500 font-normal', icon: null },
-  seated: { box: 'bg-bg-surface2 border-ink-500', text: 'text-ink-700', icon: 'user' },
-  kitchen: { box: 'bg-info-soft border-info-fill', text: 'text-info-text', icon: 'flame' },
-  served: { box: 'bg-brand-50 border-brand-600', text: 'text-brand-700', icon: 'check' },
-  bill: { box: 'bg-warning-soft border-warning-fill', text: 'text-warning-text', icon: 'bill' },
-}
-const stateLabel = (s: TableState) => t(`tables.${s === 'kitchen' ? 'inKitchen' : s === 'bill' ? 'billPrinted' : s}`)
 
 function tileMeta(tb: DiningTable): string {
   const list = tables.ordersOf(tb.id)
@@ -162,21 +153,12 @@ async function confirmMerge() {
     <div class="relative flex min-h-0 flex-1 flex-col rounded-[16px] border border-line-default bg-bg-surface bg-[radial-gradient(var(--color-line-default)_1px,transparent_1px)] bg-size-[24px_24px]">
       <EmptyState v-if="device.tables.length === 0" icon="table" tone="neutral" :title="t('tables.empty')" class="m-auto" />
       <div v-else class="flex min-h-0 flex-1 flex-wrap content-start gap-6 overflow-y-auto p-6">
-        <button v-for="tb in visible" :key="tb.id" type="button" :aria-pressed="selectedId === tb.id"
-          :aria-label="`${t('tables.title', { name: tb.name })}, ${stateLabel(tables.state(tb.id))}`"
-          class="flex h-24 flex-col items-center justify-center gap-0.5 rounded-[14px]"
-          :class="[look[tables.state(tb.id)].box, selectedId === tb.id ? 'border-[3px] !border-ink-900' : 'border-2', (tb.seats ?? 0) > 4 ? 'w-[264px]' : 'w-[120px]']"
-          @click="selectedId = tb.id">
-          <span class="text-[17px] font-bold text-ink-900">{{ tb.name }}</span>
-          <span class="flex items-center gap-1 text-[12px] font-semibold" :class="look[tables.state(tb.id)].text">
-            <Icon v-if="look[tables.state(tb.id)].icon" :name="look[tables.state(tb.id)].icon!" :size="13" />{{ stateLabel(tables.state(tb.id)) }}
-          </span>
-          <span v-if="tileMeta(tb)" class="num text-[12px] text-ink-700">{{ tileMeta(tb) }}</span>
-        </button>
+        <TableTile v-for="tb in visible" :key="tb.id" :name="tb.name" :state="tables.state(tb.id)" :meta="tileMeta(tb)"
+          :selected="selectedId === tb.id" :wide="(tb.seats ?? 0) > 4" @click="selectedId = tb.id" />
       </div>
       <div class="flex h-[52px] flex-none items-center gap-[18px] rounded-b-[16px] border-t border-line-default bg-bg-surface px-5">
         <span v-for="s in TABLE_STATES" :key="s" class="flex items-center gap-1.5 text-[13px] text-ink-700">
-          <span class="size-3.5 rounded-[4px] border-2" :class="look[s].box" />{{ stateLabel(s) }}
+          <span class="size-3.5 rounded-[4px] border-2" :class="TABLE_SWATCH[s]" />{{ tableStateLabel(t, s) }}
         </span>
         <span class="flex-1" />
         <span class="text-[13px] text-ink-500">{{ t('tables.legendHint') }}</span>

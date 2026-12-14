@@ -78,7 +78,8 @@ export function useCartActions() {
       if (await save({ sendToKitchen: true })) {
         toast.show(t('sell.sent'), { icon: 'send' })
         cart.newOrder()
-        if (tableId && device.hasModule('restaurant')) await router.push({ name: 'tables' })
+        if (router.currentRoute.value.meta.waiter) await router.push({ name: 'waiter' })
+        else if (tableId && device.hasModule('restaurant')) await router.push({ name: 'tables' })
       }
     } finally {
       busy.value = null

@@ -38,6 +38,7 @@ export const router = createRouter({
         { path: 'orders', name: 'waiter-orders', component: () => import('@/views/waiter/WaiterOrdersView.vue'), meta: { waiter: true } },
         { path: 'kitchen', name: 'waiter-kitchen', component: () => import('@/views/waiter/WaiterKitchenView.vue'), meta: { waiter: true } },
         { path: 'more', name: 'waiter-more', component: () => import('@/views/MoreView.vue'), meta: { waiter: true } },
+        { path: 'more/sync', name: 'waiter-sync', component: () => import('@/views/SyncLogView.vue'), meta: { waiter: true } },
       ],
     },
     { path: '/kds', name: 'kds', component: () => import('@/views/KdsView.vue') },

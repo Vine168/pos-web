@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 import Icon from '@/components/ui/Icon.vue'
 import { useSync } from '@/stores/sync'
 
 /** Same spot on every screen. Online is quiet; offline amber; syncing info; only a refused sale is red. */
 const sync = useSync()
 const { t } = useI18n()
+const route = useRoute()
 
 const label = computed(() => {
   switch (sync.state) {
@@ -23,7 +25,7 @@ const label = computed(() => {
 </script>
 
 <template>
-  <RouterLink :to="{ name: 'sync-log' }" role="status" aria-live="polite"
+  <RouterLink :to="{ name: route.meta.waiter ? 'waiter-sync' : 'sync-log' }" role="status" aria-live="polite"
     class="inline-flex h-8 flex-none items-center gap-1.5 rounded-pill px-3 text-[13px] font-semibold whitespace-nowrap no-underline"
     :class="{
       online: 'border border-line-default bg-bg-surface text-neutral-soft-text hover:text-neutral-soft-text',

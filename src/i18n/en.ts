@@ -487,6 +487,9 @@ const en = {
     add: 'Add {name}',
     removeOne: 'Remove one',
     addOne: 'Add one',
+    nav: 'Waiter',
+    noOpen: 'No open tickets',
+    kitchenOffline: 'Can’t reach the kitchen list. Showing the last one we had.',
   },
   qr: {
     newOrder: 'New QR order',

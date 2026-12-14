@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import Btn from '@/components/ui/Btn.vue'
 import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
@@ -22,6 +22,7 @@ import { newPriceData } from '@/sync/priceMismatch'
  */
 const { t } = useI18n()
 const router = useRouter()
+const route = useRoute()
 const sync = useSync()
 const orders = useOrders()
 const toast = useToast()
@@ -72,9 +73,9 @@ async function remove() {
 </script>
 
 <template>
-  <div class="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto px-7 py-5">
+  <div class="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-5 min-[700px]:px-7">
     <div class="flex items-center gap-3">
-      <IconBtn icon="chevron-left" :label="t('common.back')" @click="router.push({ name: 'more' })" />
+      <IconBtn icon="chevron-left" :label="t('common.back')" @click="router.push({ name: route.meta.waiter ? 'waiter-more' : 'more' })" />
       <span class="text-[24px] font-bold">{{ t('more.syncLog') }}</span>
     </div>
 
