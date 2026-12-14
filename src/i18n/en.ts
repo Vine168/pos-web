@@ -283,6 +283,7 @@ const en = {
     takingNow: 'Taking now',
     splitNote: 'Each part is a payment on the same order. The order is paid when every part is.',
     syncFailed: 'Couldn’t save the payment: {message}',
+    allInRiel: 'Give all in riel ({khr})',
   },
   khqr: {
     waiting: 'Waiting for payment',
@@ -547,6 +548,8 @@ const en = {
       'cash_movement.create': 'Cash in / out',
     },
     version: 'Version {v}',
+    autoPrint: 'Print the receipt after every sale',
+    autoPrintHelp: 'Opens the print dialog when a sale is paid.',
   },
   kds: {
     title: 'Kitchen',
