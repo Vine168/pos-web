@@ -413,6 +413,8 @@ const km: Messages = {
     button: 'សងប្រាក់ {amount}',
     done: 'បានសងប្រាក់ {amount}',
     nothing: 'ជ្រើសយ៉ាងហោចណាស់មួយមុខ',
+    alreadyAmount: 'ការបញ្ជាទិញនេះបានសងប្រាក់រួច {amount}។',
+    needsShift: 'ការសងជាសាច់ប្រាក់ ត្រូវការវេនដែលបើកនៅលើម៉ាស៊ីននេះ។',
   },
   tables: {
     floor: '{name} · {busy}/{all}',

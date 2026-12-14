@@ -126,7 +126,7 @@ export const useOrders = defineStore('orders', () => {
   }
 
   /** Today's orders from the server (merged with what is on the device). */
-  async function refresh(params: { source?: OrderSource; status?: OrderStatus } = {}): Promise<void> {
+  async function refresh(params: { source?: OrderSource; status?: OrderStatus; business_date?: string } = {}): Promise<void> {
     loading.value = true
     loadError.value = null
     try {

@@ -410,6 +410,8 @@ const en = {
     button: 'Refund {amount}',
     done: 'Refunded {amount}',
     nothing: 'Pick at least one item',
+    alreadyAmount: '{amount} of this order was already refunded.',
+    needsShift: 'A cash refund needs an open shift on this register.',
   },
   tables: {
     floor: '{name} · {busy}/{all}',

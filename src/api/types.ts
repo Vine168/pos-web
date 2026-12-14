@@ -258,6 +258,7 @@ export interface Order {
   void_reason: string | null
   items?: OrderItem[]
   payments?: Payment[]
+  refunds?: Refund[]
   updated_at: string | null
 }
 
@@ -330,9 +331,15 @@ export interface KitchenTicket {
 export interface Refund {
   id: string
   order_id: string
+  shift_id: string | null
+  staff_id: number | null
+  approved_by: number | null
+  method: 'cash' | 'other'
   amount_usd_cents: number
+  /** Riel handed back (0 = refunded in dollars). */
+  amount_khr: number
   reason: string
-  [key: string]: unknown
+  created_at: string | null
 }
 
 export interface TaxDocument {
