@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design rationale and information architecture</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B45C7}a:hover{color:#1F3399}
+.km{font-family:"Kantumruy Pro",sans-serif;line-height:1.6}
+.card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:20px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#586579}
+.h2{margin:0;font-size:22px;font-weight:600;color:#0F172A}
+.p{margin:0;font-size:14px;line-height:1.55;color:#334155}
+.li{display:flex;gap:10px;font-size:14px;line-height:1.5;color:#334155}
+.dot{flex:none;width:6px;height:6px;border-radius:3px;background:#2B45C7;margin-top:8px}
+.node{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;font-size:13px;color:#0F172A}
+.node small{display:block;color:#586579;font-size:12px}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#EEF1FD;color:#1F3399;font-size:12px;font-weight:600}
+</style>
+</helmet>
+<div style="width:1440px;min-height:1960px;box-sizing:border-box;padding:72px 80px;background:#F1F5F9;font-family:Inter,'Kantumruy Pro',system-ui,sans-serif;color:#0F172A;display:flex;flex-direction:column;gap:40px">
+
+<header style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:820px">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:36px;height:36px;border-radius:9px;background:#2B45C7;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">P</div>
+<span style="font-size:15px;font-weight:600">[Product Name]</span>
+<span class="tag">Design spec v0.1</span>
+</div>
+<h1 style="margin:0;font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-0.01em">Cloud POS for Cambodian cafés, restaurants and mini-marts</h1>
+<p class="p" style="font-size:16px">One product, five surfaces. The POS is built for a first-time cashier with a queue; the back office for an owner checking in from their phone. KHQR, dual currency and offline are first-class states, not edge cases.</p>
+</div>
+<div class="card" style="width:360px;display:flex;flex-direction:column;gap:8px">
+<span class="eyebrow">Assumptions to confirm</span>
+<div class="li"><span class="dot"></span><span>Riel amounts round to the nearest ៛100; the rate is locked onto each order at the time of sale.</span></div>
+<div class="li"><span class="dot"></span><span>KHQR needs a connection. Offline, the KHQR button stays visible but says why it is unavailable.</span></div>
+<div class="li"><span class="dot"></span><span>No existing code or designs were attached, so nothing here overrides current APIs.</span></div>
+</div>
+</header>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+<div class="eyebrow">01 · Users and what they need in one glance</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px">
+<div class="card" style="display:flex;flex-direction:column;gap:10px">
+<span class="h2" style="font-size:17px">Cashier / barista</span>
+<span class="p">Tablet or Sunmi device, landscape. Often new to POS. Needs: find item, add modifiers, take money, give the right change.</span>
+<span class="tag" style="align-self:flex-start">POS app</span>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:10px">
+<span class="h2" style="font-size:17px">Waiter</span>
+<span class="p">Phone, one hand, walking. Needs: pick table, add items, send to kitchen, see which tables are waiting.</span>
+<span class="tag" style="align-self:flex-start">POS app · phone</span>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:10px">
+<span class="h2" style="font-size:17px">Kitchen / bar</span>
+<span class="p">Wall screen at arm's length, wet hands. Needs: what to make next, how long it has waited, one tap to mark ready.</span>
+<span class="tag" style="align-self:flex-start">Kitchen display</span>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:10px">
+<span class="h2" style="font-size:17px">Owner / manager</span>
+<span class="p">Phone first, laptop for setup. Needs: today vs normal, cash that should be in the drawer, what is running out.</span>
+<span class="tag" style="align-self:flex-start">Back office</span>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:10px">
+<span class="h2" style="font-size:17px">Platform admin</span>
+<span class="p">Laptop. Needs: which clients are active, paying, stuck on setup or not syncing, and tools to help them.</span>
+<span class="tag" style="align-self:flex-start">Admin console</span>
+</div>
+</div>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card" style="display:flex;flex-direction:column;gap:14px;padding:24px">
+<div class="eyebrow">02 · Key workflows (tap budget)</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="li"><span class="dot"></span><span><b>Quick café sale, 4 taps.</b> Tap item → Charge → KHQR → auto-confirmed (no tap) → next order starts. Modifiers open only if the item has required choices.</span></div>
+<div class="li"><span class="dot"></span><span><b>Cash with change, 4–5 taps.</b> Charge → Cash → quick amount ($10 or ៛50,000) → Done. Change is shown in KHR first, with a USD+KHR mix when it is cleaner.</span></div>
+<div class="li"><span class="dot"></span><span><b>Dine-in.</b> Table → add items → Send to kitchen. Ticket stays open on the table; pay later with split by item or by guests.</span></div>
+<div class="li"><span class="dot"></span><span><b>Refund / void.</b> Orders → order → Refund → reason → manager PIN. Never available from the sell screen.</span></div>
+<div class="li"><span class="dot"></span><span><b>Close shift.</b> Count notes by denomination in USD and KHR → system shows expected vs counted → variance needs a note if over $1.</span></div>
+<div class="li"><span class="dot"></span><span><b>Owner check-in, phone.</b> Open back office → today's sales vs same weekday → alerts (low stock, variance, unsynced device) → done.</span></div>
+</div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:14px;padding:24px">
+<div class="eyebrow">03 · Navigation model per surface</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="li"><span class="dot"></span><span><b>POS tablet:</b> 72px left rail — Sell, Tables (restaurant), Orders, Shift, More. Status pill (connection + sync) and staff avatar stay top-right on every screen.</span></div>
+<div class="li"><span class="dot"></span><span><b>POS phone (waiter):</b> bottom bar — Tables, Order, Kitchen, More. Cart is a bottom sheet, not a page.</span></div>
+<div class="li"><span class="dot"></span><span><b>Kitchen display:</b> no navigation. One queue, filters for station (Kitchen / Bar), a Recall button for the last bumped ticket.</span></div>
+<div class="li"><span class="dot"></span><span><b>Back office:</b> 240px sidebar on desktop; on phone, bottom nav with Home, Sales, Products, Stock, Menu (everything else).</span></div>
+<div class="li"><span class="dot"></span><span><b>Admin console:</b> sidebar — Clients, Subscriptions, Plans &amp; modules, Usage, Support. Client detail uses tabs.</span></div>
+<div class="li"><span class="dot"></span><span><b>Branch switcher</b> lives at the top of the sidebar (back office) and on the PIN screen (POS), never buried in settings.</span></div>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+<div class="eyebrow">04 · Sitemap — modules in blue appear only when enabled for the client</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:start">
+
+<div class="card" style="display:flex;flex-direction:column;gap:8px;padding:16px">
+<span style="font-weight:600;font-size:15px">Onboarding &amp; auth</span>
+<div class="node">Sign up<small>phone or email + OTP</small></div>
+<div class="node">Business type<small>enables modules + sample menu</small></div>
+<div class="node">Setup wizard<small>shop · currency &amp; rate · KHQR · products · printer</small></div>
+<div class="node">Login (owner)</div>
+<div class="node">Device setup<small>pick branch, name device</small></div>
+<div class="node">Staff PIN lock</div>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:8px;padding:16px">
+<span style="font-weight:600;font-size:15px">POS app</span>
+<div class="node">Sell<small>categories · grid · search/scan · cart</small></div>
+<div class="node">Payment<small>cash · KHQR · split · card (later)</small></div>
+<div class="node">Done / receipt<small>print · reprint · send</small></div>
+<div class="node" style="background:#EEF1FD;border-color:#DDE3FB">Tables<small>floors · open tickets · transfer · merge · split</small></div>
+<div class="node">Orders<small>open · paid · refunded · refund (PIN)</small></div>
+<div class="node">Shift<small>open float · cash in/out · close + count</small></div>
+<div class="node">More<small>printer · language · lock · sync log</small></div>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:8px;padding:16px">
+<span style="font-weight:600;font-size:15px">Display surfaces</span>
+<div class="node">Customer display<small>idle · order · KHQR · thank you</small></div>
+<div class="node" style="background:#EEF1FD;border-color:#DDE3FB">Kitchen display<small>queue · timers · item ready · bump · recall</small></div>
+<div class="node" style="background:#EEF1FD;border-color:#DDE3FB">Pickup calling<small>order numbers ready (café)</small></div>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:8px;padding:16px">
+<span style="font-weight:600;font-size:15px">Back office</span>
+<div class="node">Home dashboard</div>
+<div class="node">Sales &amp; reports<small>day · item · category · staff · payment · shifts</small></div>
+<div class="node">Products &amp; menu<small>items · variants · modifiers · categories · import</small></div>
+<div class="node" style="background:#EEF1FD;border-color:#DDE3FB">Inventory<small>stock · adjustments · suppliers · POs · alerts</small></div>
+<div class="node">Staff &amp; roles</div>
+<div class="node">Branches · devices · printers</div>
+<div class="node">Settings<small>business · receipt · tax · rate · KHQR · Telegram · language · modules · billing</small></div>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:8px;padding:16px">
+<span style="font-weight:600;font-size:15px">Platform admin</span>
+<div class="node">Clients<small>list · filters · health</small></div>
+<div class="node">Client detail<small>overview · branches · modules · billing · devices · activity</small></div>
+<div class="node">Plans &amp; modules</div>
+<div class="node">Subscriptions &amp; invoices</div>
+<div class="node">Usage</div>
+<div class="node">Support tools<small>impersonate (logged) · resync · reset PIN</small></div>
+</div>
+</div>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<div class="card" style="display:flex;flex-direction:column;gap:10px;padding:24px">
+<div class="eyebrow">05 · Currency rule</div>
+<div style="display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums"><span style="font-size:28px;font-weight:700">$8.25</span><span style="font-size:18px;font-weight:500;color:#586579">៛33,000</span></div>
+<p class="p">USD is primary and leads; KHR follows in secondary weight and color, same line. Stacked only where width is tight (product tiles). Totals always show both. The rate (<b>$1 = ៛4,000</b>, shop-set) is printed on every receipt.</p>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:10px;padding:24px">
+<div class="eyebrow">06 · Connection rule</div>
+<p class="p">One status pill, always in the same top-right spot. Online is quiet (grey dot, no label on POS). Offline turns amber and says how many sales are waiting. Selling never stops; only KHQR and Telegram need the internet. Sync errors raise a banner only when staff must act.</p>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:10px;padding:24px">
+<div class="eyebrow">07 · Language rule</div>
+<p class="p"><span class="km">ខ្មែរ</span> is the default. Every component is checked with Khmer strings, which run about 30% longer and need 1.6 line-height versus 1.4 for Latin. Product names show the shop's chosen primary language first, the other beneath.</p>
+<p class="p" style="color:#586579">Khmer UI copy in these boards needs native review before build.</p>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1960}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

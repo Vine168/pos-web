@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>POS cash payment</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B45C7}a:hover{color:#1F3399}
+.ui{font-family:Inter,"Kantumruy Pro",system-ui,sans-serif;color:#0F172A;-webkit-font-smoothing:antialiased}
+.km{font-family:"Kantumruy Pro",Inter,sans-serif;line-height:1.6}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:#586579}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#586579}
+.card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;border:1px solid transparent;font:600 16px/1.2 Inter,"Kantumruy Pro",sans-serif;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.btn-primary{background:#2B45C7;color:#FFFFFF}
+.btn-primary:hover{background:#2439A8;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#0F172A;border-color:#CBD5E1}
+.btn-secondary:hover{background:#F8FAFC;color:#0F172A}
+.btn-ghost{background:transparent;color:#2B45C7}
+.btn-danger{background:#C62828;color:#FFFFFF}
+.btn-danger-soft{background:#FFFFFF;color:#B91C1C;border-color:#F1B5B5}
+.btn-success{background:#15803D;color:#FFFFFF}
+.btn-lg{height:64px;font-size:20px;border-radius:12px;padding:0 24px}
+.btn-sm{height:36px;padding:0 12px;font-size:14px;border-radius:8px}
+.btn:focus-visible,.chip:focus-visible,.tile:focus-visible{outline:3px solid #8DA0F0;outline-offset:2px}
+.btn[disabled]{background:#E2E8F0;color:#586579;border-color:transparent;cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;box-sizing:border-box}
+.b-success{background:#E8F6EE;color:#166534}
+.b-warning{background:#FEF3E2;color:#92400E}
+.b-danger{background:#FDECEC;color:#991B1B}
+.b-info{background:#E6F2FA;color:#075985}
+.b-neutral{background:#EEF1F5;color:#334155}
+.b-brand{background:#EEF1FD;color:#1F3399}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font:500 16px/1.2 Inter,"Kantumruy Pro",sans-serif;cursor:pointer;box-sizing:border-box;white-space:nowrap}
+.chip-on{background:#EEF1FD;border:2px solid #2B45C7;color:#1F3399;font-weight:600}
+.input{height:48px;width:100%;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:400 16px Inter,"Kantumruy Pro",sans-serif;color:#0F172A;background:#FFFFFF;box-sizing:border-box}
+.input:focus{outline:none;border-color:#2B45C7;box-shadow:0 0 0 3px #DDE3FB}
+.label{font-size:14px;font-weight:600;color:#0F172A}
+.help{font-size:13px;color:#586579}
+.tile{display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;box-sizing:border-box;cursor:pointer;font-family:inherit;color:#0F172A}
+.kbd{display:flex;align-items:center;justify-content:center;height:64px;border-radius:12px;background:#FFFFFF;border:1px solid #CBD5E1;font:600 26px Inter,sans-serif;color:#0F172A;font-variant-numeric:tabular-nums;cursor:pointer}
+.sh1{box-shadow:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.08)}
+.sh2{box-shadow:0 4px 12px rgba(15,23,42,.08),0 2px 4px rgba(15,23,42,.06)}
+.sh3{box-shadow:0 16px 40px rgba(15,23,42,.18),0 4px 12px rgba(15,23,42,.08)}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:13px;color:#586579;background:#F8FAFC;padding:10px 14px;border-bottom:1px solid #E2E8F0}
+.t td{padding:12px 14px;border-bottom:1px solid #EEF1F5;color:#0F172A;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:none}
+.r{text-align:right !important}
+</style>
+</helmet>
+<div class="ui" style="width:1280px;height:800px;display:flex;background:#F1F5F9;position:relative;overflow:hidden">
+<nav aria-label="POS" style="width:72px;flex:none;background:#FFFFFF;border-right:1px solid #E2E8F0;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px;box-sizing:border-box">
+<div style="width:40px;height:40px;border-radius:10px;background:#2B45C7;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;margin-bottom:10px">P</div>
+<a href="#" aria-current="page" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:60px;height:60px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:600;background:#EEF1FD;color:#1F3399"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Sell</span></a><a href="#" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:60px;height:60px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:500;background:transparent;color:#475569"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Orders</span></a><a href="#" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:60px;height:60px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:500;background:transparent;color:#475569"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg><span>Shift</span></a><a href="#" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:60px;height:60px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:500;background:transparent;color:#475569"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></a>
+<div style="flex:1"></div>
+<a href="#" aria-label="Lock screen" style="display:flex;align-items:center;justify-content:center;width:60px;height:52px;border-radius:12px;color:#475569"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a>
+</nav>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column">
+<header style="height:60px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;background:#FFFFFF;border-bottom:1px solid #E2E8F0;box-sizing:border-box">
+<div style="display:flex;flex-direction:column;line-height:1.25"><span style="font-weight:600;font-size:15px">Mlob Café · Toul Kork</span><span class="muted" style="font-size:12px">Register 1 · Shift opened 06:58</span></div>
+<div style="flex:1"></div>
+
+<span class="badge b-neutral" style="height:32px;padding:0 12px;background:#FFFFFF;border:1px solid #E2E8F0"><span style="width:8px;height:8px;border-radius:4px;background:#15803D"></span>Online</span>
+<button class="btn btn-secondary btn-sm" style="height:40px;gap:8px;padding:0 10px 0 6px"><span style="width:28px;height:28px;border-radius:14px;background:#DDE3FB;color:#1F3399;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">S</span>Sreypov</button>
+</header>
+<div style="flex:1;min-height:0;display:flex"><div style="width:400px;flex:none;background:#fff;border-right:1px solid #E2E8F0;padding:20px 24px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+<a href="POS-Sell.dc.html" class="btn btn-ghost btn-sm" style="align-self:flex-start;padding:0 8px;margin-left:-8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="m15 6-6 6 6 6"/></svg>Back to order</a>
+<div style="display:flex;flex-direction:column;gap:4px"><span class="muted" style="font-size:14px">Amount due · Order #A-047</span><span class="num" style="display:inline-flex;align-items:baseline;gap:12px;white-space:nowrap"><span style="font-size:40px;font-weight:700;color:#0F172A">$8.25</span><span style="font-size:22px;font-weight:500;color:#586579">៛33,000</span></span><span class="muted num" style="font-size:13px">Rate $1 = ៛4,000 · set by owner today 06:30</span></div>
+<div role="radiogroup" aria-label="Payment method" style="display:flex;flex-direction:column;gap:8px">
+<button role="radio" aria-checked="true" class="chip chip-on" style="height:64px;justify-content:flex-start;font-size:17px;gap:12px;padding:0 16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg>Cash<span style="flex:1"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg></button>
+<a href="POS-KHQR.dc.html" role="radio" aria-checked="false" class="chip" style="height:64px;justify-content:flex-start;font-size:17px;gap:12px;padding:0 16px;text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/></svg>KHQR<span style="flex:1"></span><span class="muted" style="font-size:13px">Auto-confirms</span></a>
+<button role="radio" aria-checked="false" class="chip" style="height:64px;justify-content:flex-start;font-size:17px;gap:12px;padding:0 16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M16 3h5v5M8 3H3v5M21 3l-9 9-9-9M12 12v9"/></svg>Split payment<span style="flex:1"></span><span class="muted" style="font-size:13px">Cash + KHQR</span></button>
+</div>
+<div style="flex:1"></div>
+<div style="background:#F8FAFC;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:14px" class="num">
+<div style="display:flex;justify-content:space-between"><span>2 × Iced Milk Coffee</span><span>$4.00</span></div>
+<div style="display:flex;justify-content:space-between"><span>1 × Brown Sugar Bubble Tea</span><span>$2.50</span></div>
+<div style="display:flex;justify-content:space-between"><span>1 × Croissant</span><span>$1.75</span></div></div>
+</div><div style="flex:1;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:20px;font-weight:600">Cash received</span><button class="btn btn-ghost btn-sm" onClick="{{ clear }}">Clear</button></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<button onClick="{{ pickUsd }}" style="{{usdStyle}};border-radius:12px;height:88px;padding:12px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font-family:inherit;color:#0F172A;box-sizing:border-box"><span class="muted" style="font-size:13px;font-weight:600">US dollars</span><span class="num" style="font-size:30px;font-weight:700">{{usdDisp}}</span></button>
+<button onClick="{{ pickKhr }}" style="{{khrStyle}};border-radius:12px;height:88px;padding:12px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font-family:inherit;color:#0F172A;box-sizing:border-box"><span class="muted" style="font-size:13px;font-weight:600">Riel</span><span class="num" style="font-size:30px;font-weight:700">{{khrDisp}}</span></button>
+</div>
+<div style="display:flex;gap:16px">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:330px;flex:none">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="11"><button class="kbd" onClick="{{ k.press }}">{{ k.label }}</button></sc-for>
+<button class="kbd" aria-label="Delete" onClick="{{ back }}" style="color:#334155"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m17 9-6 6M11 9l6 6"/></svg></button>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<button class="kbd" style="font-size:18px" onClick="{{ exact }}">Exact $8.25</button>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{qU}}" as="k" hint-placeholder-count="4"><button class="kbd" style="font-size:19px" onClick="{{ k.press }}">{{ k.label }}</button></sc-for>
+<sc-for list="{{qK}}" as="k" hint-placeholder-count="4"><button class="kbd" style="font-size:19px" onClick="{{ k.press }}">{{ k.label }}</button></sc-for>
+</div></div></div>
+<sc-if value="{{enough}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:16px;align-items:stretch">
+<div role="status" aria-live="polite" style="flex:1;background:#E8F6EE;border-radius:12px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600;color:#166534">Give change</span><span class="num" style="font-size:36px;line-height:1.15;font-weight:700;color:#14532D">{{changeKhr}}</span></div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14px;color:#166534" class="num"><span>{{changeUsd}}</span><sc-if value="{{hasAlt}}"><span style="font-weight:600">{{altText}}</span></sc-if><span>Received {{recDisp}}</span></div></div>
+<a href="POS-Done.dc.html" class="btn btn-success btn-lg" style="height:auto;min-height:72px;width:200px;font-size:22px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg>Done</a>
+</div></sc-if>
+<sc-if value="{{short}}">
+<div style="display:flex;gap:16px;align-items:stretch">
+<div role="status" aria-live="polite" style="flex:1;background:#FEF3E2;border-radius:12px;padding:12px 18px;display:flex;flex-direction:column;justify-content:center;gap:2px"><span style="font-size:13px;font-weight:600;color:#92400E">Still to pay</span><span class="num" style="font-size:30px;font-weight:700;color:#7C2D12">{{dueText}}</span></div>
+<button class="btn btn-lg" disabled style="height:auto;min-height:72px;width:200px;font-size:22px">Done</button>
+</div></sc-if>
+</div></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cur: 'usd', usdStr: '10', khrStr: '' }; }
+  renderVals() {
+    const RATE = 4000, DUE = 33000;
+    const s = this.state;
+    const u = parseFloat(s.usdStr || '0') || 0;
+    const k = parseInt(s.khrStr || '0', 10) || 0;
+    const fmtU = (v) => '$' + v.toFixed(2);
+    const fmtK = (v) => '៛' + Math.round(v).toLocaleString('en-US');
+    const rec = Math.round(u * RATE) + k;
+    const diff = rec - DUE;
+    const changeK = Math.round(diff / 100) * 100;
+    const set = (patch) => this.setState(patch);
+    const key = (d) => () => {
+      const f = s.cur === 'usd' ? 'usdStr' : 'khrStr';
+      let v = s[f];
+      if (d === '.' && v.includes('.')) return;
+      if (s.cur === 'usd' && v.includes('.') && v.split('.')[1].length >= 2) return;
+      if (v.length > 8) return;
+      v = (v === '0' && d !== '.') ? d : v + d;
+      set({ [f]: v });
+    };
+    const keys = (s.cur === 'usd' ? ['1','2','3','4','5','6','7','8','9','.','0'] : ['1','2','3','4','5','6','7','8','9','000','0'])
+      .map((d) => ({ label: d, press: key(d) }));
+    const qU = [10, 20, 50, 100].map((a) => ({ label: '$' + a, press: () => set({ usdStr: String(a), khrStr: '', cur: 'usd' }) }));
+    const qK = [35000, 40000, 50000, 100000].map((a) => ({ label: fmtK(a), press: () => set({ khrStr: String(a), usdStr: '', cur: 'khr' }) }));
+    const altUsd = Math.floor(changeK / RATE);
+    const altK = changeK - altUsd * RATE;
+    const active = 'border:2px solid #2B45C7;background:#F7F8FE';
+    const idle = 'border:1px solid #CBD5E1;background:#FFFFFF';
+    return {
+      keys, qU, qK,
+      usdDisp: fmtU(u), khrDisp: fmtK(k),
+      usdStyle: s.cur === 'usd' ? active : idle, khrStyle: s.cur === 'khr' ? active : idle,
+      pickUsd: () => set({ cur: 'usd' }), pickKhr: () => set({ cur: 'khr' }),
+      back: () => { const f = s.cur === 'usd' ? 'usdStr' : 'khrStr'; set({ [f]: s[f].slice(0, -1) }); },
+      exact: () => set({ usdStr: '8.25', khrStr: '', cur: 'usd' }),
+      clear: () => set({ usdStr: '', khrStr: '' }),
+      recDisp: fmtU(rec / RATE) + '  ·  ' + fmtK(rec),
+      enough: diff >= 0, short: diff < 0,
+      changeKhr: fmtK(Math.max(changeK, 0)),
+      changeUsd: '= ' + fmtU(Math.max(changeK, 0) / RATE) + ' at ៛4,000',
+      hasAlt: altUsd >= 1 && altK > 0,
+      altText: 'or give $' + altUsd + ' + ' + fmtK(altK),
+      dueText: fmtU(-diff / RATE) + ' · ' + fmtK(Math.ceil(-diff / 100) * 100),
+    };
+  }
+}
+</script>
+</body>
+</html>

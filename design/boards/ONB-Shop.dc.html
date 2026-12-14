@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shop details</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B45C7}a:hover{color:#1F3399}
+.ui{font-family:Inter,"Kantumruy Pro",system-ui,sans-serif;color:#0F172A;-webkit-font-smoothing:antialiased}
+.km{font-family:"Kantumruy Pro",Inter,sans-serif;line-height:1.6}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:#586579}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#586579}
+.card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;border:1px solid transparent;font:600 16px/1.2 Inter,"Kantumruy Pro",sans-serif;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.btn-primary{background:#2B45C7;color:#FFFFFF}
+.btn-primary:hover{background:#2439A8;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#0F172A;border-color:#CBD5E1}
+.btn-secondary:hover{background:#F8FAFC;color:#0F172A}
+.btn-ghost{background:transparent;color:#2B45C7}
+.btn-danger{background:#C62828;color:#FFFFFF}
+.btn-danger-soft{background:#FFFFFF;color:#B91C1C;border-color:#F1B5B5}
+.btn-success{background:#15803D;color:#FFFFFF}
+.btn-lg{height:64px;font-size:20px;border-radius:12px;padding:0 24px}
+.btn-sm{height:36px;padding:0 12px;font-size:14px;border-radius:8px}
+.btn:focus-visible,.chip:focus-visible,.tile:focus-visible{outline:3px solid #8DA0F0;outline-offset:2px}
+.btn[disabled]{background:#E2E8F0;color:#586579;border-color:transparent;cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;box-sizing:border-box}
+.b-success{background:#E8F6EE;color:#166534}
+.b-warning{background:#FEF3E2;color:#92400E}
+.b-danger{background:#FDECEC;color:#991B1B}
+.b-info{background:#E6F2FA;color:#075985}
+.b-neutral{background:#EEF1F5;color:#334155}
+.b-brand{background:#EEF1FD;color:#1F3399}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font:500 16px/1.2 Inter,"Kantumruy Pro",sans-serif;cursor:pointer;box-sizing:border-box;white-space:nowrap}
+.chip-on{background:#EEF1FD;border:2px solid #2B45C7;color:#1F3399;font-weight:600}
+.input{height:48px;width:100%;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:400 16px Inter,"Kantumruy Pro",sans-serif;color:#0F172A;background:#FFFFFF;box-sizing:border-box}
+.input:focus{outline:none;border-color:#2B45C7;box-shadow:0 0 0 3px #DDE3FB}
+.label{font-size:14px;font-weight:600;color:#0F172A}
+.help{font-size:13px;color:#586579}
+.tile{display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;box-sizing:border-box;cursor:pointer;font-family:inherit;color:#0F172A}
+.kbd{display:flex;align-items:center;justify-content:center;height:64px;border-radius:12px;background:#FFFFFF;border:1px solid #CBD5E1;font:600 26px Inter,sans-serif;color:#0F172A;font-variant-numeric:tabular-nums;cursor:pointer}
+.sh1{box-shadow:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.08)}
+.sh2{box-shadow:0 4px 12px rgba(15,23,42,.08),0 2px 4px rgba(15,23,42,.06)}
+.sh3{box-shadow:0 16px 40px rgba(15,23,42,.18),0 4px 12px rgba(15,23,42,.08)}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:13px;color:#586579;background:#F8FAFC;padding:10px 14px;border-bottom:1px solid #E2E8F0}
+.t td{padding:12px 14px;border-bottom:1px solid #EEF1F5;color:#0F172A;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:none}
+.r{text-align:right !important}
+.src{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;box-sizing:border-box}
+.src-qr{border-color:#2B45C7;background:#EEF1FD;color:#1F3399}
+</style>
+</helmet>
+<div class="ui" style="width:1280px;height:800px;display:flex;background:#FFFFFF">
+<aside style="width:300px;flex:none;border-right:1px solid #E2E8F0;padding:28px 20px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:36px;border-radius:9px;background:#2B45C7;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">P</span><span style="font-weight:600">[Product Name]</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-weight:600;font-size:16px">Set up your shop</span><div style="height:6px;border-radius:3px;background:#E2E8F0;overflow:hidden"><div style="width:14%;height:100%;background:#2B45C7"></div></div><span class="muted num" style="font-size:13px">Step 2 of 7</span></div>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px"><li style="display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;"><span style="width:32px;height:32px;border-radius:16px;background:#15803D;color:#fff;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg></span><div style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:15px">Business type</span><span class="muted" style="font-size:13px">Café · bubble tea</span></div></li><li aria-current="step" style="display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:#EEF1FD;"><span class="num" style="width:32px;height:32px;border-radius:16px;background:#2B45C7;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">2</span><div style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:15px">Shop details</span><span class="muted" style="font-size:13px">Now</span></div></li><li style="display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;"><span class="num" style="width:32px;height:32px;border-radius:16px;border:2px solid #CBD5E1;color:#586579;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none;box-sizing:border-box">3</span><div style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:15px">Currency & rate</span><span class="muted" style="font-size:13px">To do</span></div></li><li style="display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;"><span class="num" style="width:32px;height:32px;border-radius:16px;border:2px solid #CBD5E1;color:#586579;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none;box-sizing:border-box">4</span><div style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:15px">KHQR payments</span><span class="muted" style="font-size:13px">To do</span></div></li><li style="display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;"><span class="num" style="width:32px;height:32px;border-radius:16px;border:2px solid #CBD5E1;color:#586579;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none;box-sizing:border-box">5</span><div style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:15px">First products</span><span class="muted" style="font-size:13px">To do</span></div></li><li style="display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;"><span class="num" style="width:32px;height:32px;border-radius:16px;border:2px solid #CBD5E1;color:#586579;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none;box-sizing:border-box">6</span><div style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:15px">Printer</span><span class="muted" style="font-size:13px">Optional</span></div></li><li style="display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;"><span class="num" style="width:32px;height:32px;border-radius:16px;border:2px solid #CBD5E1;color:#586579;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none;box-sizing:border-box">7</span><div style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:15px">QR menu ordering</span><span class="muted" style="font-size:13px">Optional</span></div></li></ol><div style="flex:1"></div>
+<div style="display:flex;gap:10px;align-items:center;font-size:13px;color:#334155"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>ខ្មែរ</b> · English</span></div>
+<a href="#" style="font-size:13px">Need help? Chat with us on Telegram</a></aside>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;padding:36px 48px;gap:22px;box-sizing:border-box">
+<div style="display:flex;flex-direction:column;gap:6px"><span class="muted num" style="font-size:14px">Step 2 of 7</span><h1 style="margin:0;font-size:28px;font-weight:700">Tell us about your shop</h1><span style="font-size:15px;color:#334155">This appears on receipts, the customer display and Telegram reports.</span></div>
+<div style="display:flex;gap:28px">
+<div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div data-picture-slot="contain" style="width:120px;height:120px;border-radius:16px;background:#F1F5F9;border:2px dashed #CBD5E1;display:flex;align-items:center;justify-content:center;color:#586579;font-size:13px">Logo</div><button class="btn btn-secondary btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg>Upload</button><span class="help">PNG or JPG, square</span></div>
+<div style="flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<label style="display:flex;flex-direction:column;gap:6px;"><span class="label">Shop name (English)</span><input class="input" value="Mlob Café"></label><label style="display:flex;flex-direction:column;gap:6px;"><span class="label">Shop name (Khmer)</span><input class="input km" value="ម្លប់ កាហ្វេ"></label>
+<label style="display:flex;flex-direction:column;gap:6px;"><span class="label">First branch name</span><input class="input" value="Toul Kork"><span class="help">Shown on receipts and reports</span></label><label style="display:flex;flex-direction:column;gap:6px;"><span class="label">Shop phone</span><input class="input" value="012 345 678"></label>
+<label style="display:flex;flex-direction:column;gap:6px;grid-column:1 / -1"><span class="label">Address</span><input class="input" placeholder="Street, Sangkat, Khan, Phnom Penh"><span class="help">Optional · printed on receipts</span></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span class="label">Province</span><button class="input" style="display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer">Phnom Penh<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="m6 9 6 6 6-6"/></svg></button></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span class="label">VAT registered?</span><div role="radiogroup" style="display:flex;background:#EEF1F5;border-radius:10px;padding:4px;gap:4px;height:48px;box-sizing:border-box"><button role="radio" class="btn btn-sm" style="flex:1;height:40px;background:transparent;color:#334155">Yes</button><button role="radio" aria-checked="true" class="btn btn-sm" style="flex:1;height:40px;background:#fff;color:#0F172A">Not yet</button></div></label>
+</div></div><div style="flex:1"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #E2E8F0;padding-top:20px"><button class="btn btn-secondary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="m15 6-6 6 6 6"/></svg>Back</button><div style="display:flex;gap:12px"><button class="btn btn-primary" style="min-width:160px">Continue<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

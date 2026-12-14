@@ -1,0 +1,105 @@
+import type { Router } from 'vue-router'
+import { configureApi } from '@/api/client'
+import { currentLocale, i18n } from '@/i18n'
+import { connectRealtime, disconnectRealtime } from '@/realtime/echo'
+import { bus } from '@/realtime/bus'
+import { useCart } from '@/stores/cart'
+import { useDevice } from '@/stores/device'
+import { useOrders } from '@/stores/orders'
+import { useQr } from '@/stores/qr'
+import { useSession } from '@/stores/session'
+import { useShift } from '@/stores/shift'
+import { useSync } from '@/stores/sync'
+import { useToast } from '@/stores/toast'
+
+let started = false
+
+/** Load everything this device keeps offline, then start syncing and listening. */
+export async function boot(router: Router): Promise<void> {
+  const device = useDevice()
+  const session = useSession()
+  const toast = useToast()
+
+  configureApi({
+    deviceToken: () => device.token,
+    staffToken: () => session.token,
+    locale: () => currentLocale(),
+    onDeviceRevoked: () => {
+      if (!device.paired) return
+      void (async () => {
+        await session.lock()
+        await device.forget()
+        disconnectRealtime()
+        started = false
+        toast.show(i18n.global.t('errors.deviceRevoked'), { tone: 'danger', icon: 'alert' })
+        await router.replace({ name: 'pair' })
+      })()
+    },
+    onStaffSessionEnded: () => {
+      if (!session.staff) return
+      void (async () => {
+        await session.sessionEnded()
+        toast.show(i18n.global.t('errors.sessionEnded'), { tone: 'warning', icon: 'lock' })
+        await router.replace({ name: 'lock' })
+      })()
+    },
+  })
+
+  document.documentElement.lang = currentLocale()
+  await device.load()
+  if (device.paired) await startDevice()
+}
+
+/** After pairing (or on launch when already paired). */
+export async function startDevice(): Promise<void> {
+  const device = useDevice()
+  const session = useSession()
+  if (!device.data) {
+    try {
+      await device.refresh(true)
+    } catch {
+      // Offline first launch: the pairing screen offers to retry the download.
+    }
+  } else {
+    void device.refresh().catch(() => {})
+  }
+  if (!device.data || started) return
+  started = true
+
+  await session.restore()
+  await Promise.all([useShift().load(), useOrders().load(), useCart().restore()])
+  useSync().start()
+  if (session.token) void useShift().refresh().catch(() => {})
+  startRealtime()
+  // Keep the menu, prices, rate and stock fresh while the app is open.
+  setInterval(() => void device.refresh().catch(() => {}), 5 * 60_000)
+}
+
+function startRealtime(): void {
+  const device = useDevice()
+  if (!device.token || !device.tenant || !device.branch) return
+  connectRealtime({ deviceToken: device.token, tenantId: device.tenant.id, branchId: device.branch.id })
+
+  const forRegister = () => {
+    const session = useSession()
+    return device.device?.type === 'pos' && !!session.token && session.staff?.role !== 'kitchen'
+  }
+
+  bus.on('order.created', ({ order }) => {
+    if (!forRegister()) return
+    void useOrders()
+      .onRemoteChange(order.id, order.version)
+      .then(() => {
+        if (order.source === 'qr' && order.status === 'open' && order.device_id === null) useQr().arrived(order.id)
+      })
+  })
+  bus.on('order.updated', ({ order }) => {
+    if (forRegister()) void useOrders().onRemoteChange(order.id, order.version)
+  })
+  bus.on('payment.confirmed', ({ payment }) => {
+    if (forRegister()) void useOrders().fetch(payment.order_id)
+  })
+  bus.on('connected', (up) => {
+    if (up) useSync().markOnline()
+  })
+}

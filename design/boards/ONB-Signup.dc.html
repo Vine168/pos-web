@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B45C7}a:hover{color:#1F3399}
+.ui{font-family:Inter,"Kantumruy Pro",system-ui,sans-serif;color:#0F172A;-webkit-font-smoothing:antialiased}
+.km{font-family:"Kantumruy Pro",Inter,sans-serif;line-height:1.6}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:#586579}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#586579}
+.card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;border:1px solid transparent;font:600 16px/1.2 Inter,"Kantumruy Pro",sans-serif;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.btn-primary{background:#2B45C7;color:#FFFFFF}
+.btn-primary:hover{background:#2439A8;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#0F172A;border-color:#CBD5E1}
+.btn-secondary:hover{background:#F8FAFC;color:#0F172A}
+.btn-ghost{background:transparent;color:#2B45C7}
+.btn-danger{background:#C62828;color:#FFFFFF}
+.btn-danger-soft{background:#FFFFFF;color:#B91C1C;border-color:#F1B5B5}
+.btn-success{background:#15803D;color:#FFFFFF}
+.btn-lg{height:64px;font-size:20px;border-radius:12px;padding:0 24px}
+.btn-sm{height:36px;padding:0 12px;font-size:14px;border-radius:8px}
+.btn:focus-visible,.chip:focus-visible,.tile:focus-visible{outline:3px solid #8DA0F0;outline-offset:2px}
+.btn[disabled]{background:#E2E8F0;color:#586579;border-color:transparent;cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;box-sizing:border-box}
+.b-success{background:#E8F6EE;color:#166534}
+.b-warning{background:#FEF3E2;color:#92400E}
+.b-danger{background:#FDECEC;color:#991B1B}
+.b-info{background:#E6F2FA;color:#075985}
+.b-neutral{background:#EEF1F5;color:#334155}
+.b-brand{background:#EEF1FD;color:#1F3399}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font:500 16px/1.2 Inter,"Kantumruy Pro",sans-serif;cursor:pointer;box-sizing:border-box;white-space:nowrap}
+.chip-on{background:#EEF1FD;border:2px solid #2B45C7;color:#1F3399;font-weight:600}
+.input{height:48px;width:100%;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:400 16px Inter,"Kantumruy Pro",sans-serif;color:#0F172A;background:#FFFFFF;box-sizing:border-box}
+.input:focus{outline:none;border-color:#2B45C7;box-shadow:0 0 0 3px #DDE3FB}
+.label{font-size:14px;font-weight:600;color:#0F172A}
+.help{font-size:13px;color:#586579}
+.tile{display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;box-sizing:border-box;cursor:pointer;font-family:inherit;color:#0F172A}
+.kbd{display:flex;align-items:center;justify-content:center;height:64px;border-radius:12px;background:#FFFFFF;border:1px solid #CBD5E1;font:600 26px Inter,sans-serif;color:#0F172A;font-variant-numeric:tabular-nums;cursor:pointer}
+.sh1{box-shadow:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.08)}
+.sh2{box-shadow:0 4px 12px rgba(15,23,42,.08),0 2px 4px rgba(15,23,42,.06)}
+.sh3{box-shadow:0 16px 40px rgba(15,23,42,.18),0 4px 12px rgba(15,23,42,.08)}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:13px;color:#586579;background:#F8FAFC;padding:10px 14px;border-bottom:1px solid #E2E8F0}
+.t td{padding:12px 14px;border-bottom:1px solid #EEF1F5;color:#0F172A;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:none}
+.r{text-align:right !important}
+.src{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;box-sizing:border-box}
+.src-qr{border-color:#2B45C7;background:#EEF1FD;color:#1F3399}
+</style>
+</helmet>
+<div class="ui" style="width:1280px;height:800px;display:flex;background:#fff"><div style="width:520px;flex:none;background:#0F172A;color:#fff;padding:48px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:40px;height:40px;border-radius:10px;background:#2B45C7;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">P</span><span style="font-weight:600;font-size:17px">[Product Name]</span></div>
+<div style="flex:1"></div>
+<h2 style="margin:0;font-size:32px;line-height:1.25;font-weight:700">Your shop’s sales, payments and stock in one place</h2>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:15px;color:#CBD5E1"><span style="display:flex;gap:10px;align-items:flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#8DA0F0;flex:none"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/></svg><span>KHQR for the exact amount, confirmed automatically</span></span><span style="display:flex;gap:10px;align-items:flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#8DA0F0;flex:none"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg><span>Dollars and riel, with change worked out for you</span></span><span style="display:flex;gap:10px;align-items:flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#8DA0F0;flex:none"><path d="M2 2l20 20"/><path d="M8.5 6.2A6 6 0 0 1 17.7 10h.3a4 4 0 0 1 2.6 7"/><path d="M17 18H7a5 5 0 0 1-1.6-9.7"/></svg><span>Keeps selling when the internet drops</span></span><span style="display:flex;gap:10px;align-items:flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#8DA0F0;flex:none"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span>Daily sales summary in your Telegram</span></span></div>
+<span style="font-size:13px;color:#94A3B8">[YOUR PRICE] / month after a 14-day free trial · cancel any time</span></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px 96px;gap:20px;box-sizing:border-box">
+<div style="display:flex;justify-content:flex-end"><div role="tablist" style="display:flex;background:#EEF1F5;border-radius:8px;padding:3px;gap:3px"><button class="btn btn-sm km" role="tab" aria-selected="true" style="height:32px;background:#fff;color:#0F172A">ខ្មែរ</button><button class="btn btn-sm" role="tab" style="height:32px;background:transparent;color:#334155">English</button></div></div>
+<h1 style="margin:0;font-size:30px;font-weight:700">Create your account</h1><span style="font-size:15px;color:#334155">Takes about 5 minutes. No card needed.</span>
+<label style="display:flex;flex-direction:column;gap:6px"><span class="label">Your name</span><input class="input" value="Sokha Chea"></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span class="label">Phone number</span><div style="display:flex;height:48px;border:1px solid #CBD5E1;border-radius:10px;overflow:hidden"><span class="num" style="display:flex;align-items:center;padding:0 14px;background:#F8FAFC;border-right:1px solid #E2E8F0;font-weight:600">+855</span><input class="num" value="12 345 678" style="flex:1;border:0;padding:0 14px;font:400 16px Inter;min-width:0"></div><span class="help">We send a 6-digit code by SMS. You can also use Telegram.</span></label>
+<div style="display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC">
+<span class="label">Enter the code sent to +855 12 345 678</span>
+<div style="display:flex;gap:8px"><input aria-label="Digit 1" class="num" value="4" style="width:48px;height:56px;text-align:center;font:700 22px Inter;border:1px solid #CBD5E1;border-radius:10px;background:#fff"><input aria-label="Digit 2" class="num" value="8" style="width:48px;height:56px;text-align:center;font:700 22px Inter;border:1px solid #CBD5E1;border-radius:10px;background:#fff"><input aria-label="Digit 3" class="num" value="2" style="width:48px;height:56px;text-align:center;font:700 22px Inter;border:1px solid #CBD5E1;border-radius:10px;background:#fff"><input aria-label="Digit 4" class="num" value="9" style="width:48px;height:56px;text-align:center;font:700 22px Inter;border:1px solid #CBD5E1;border-radius:10px;background:#fff"><input aria-label="Digit 5" class="num" value=" " style="width:48px;height:56px;text-align:center;font:700 22px Inter;border:2px solid #2B45C7;border-radius:10px;background:#fff"><input aria-label="Digit 6" class="num" value=" " style="width:48px;height:56px;text-align:center;font:700 22px Inter;border:1px solid #CBD5E1;border-radius:10px;background:#fff"></div>
+<span class="help num">Didn’t get it? <a href="#">Resend in 0:42</a> · <a href="#">Send by Telegram</a></span></div>
+<button class="btn btn-primary btn-lg">Create account</button>
+<span class="muted" style="font-size:13px;text-align:center">Already have an account? <a href="ONB-Login.dc.html">Sign in</a> · By continuing you agree to the <a href="#">Terms</a></span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

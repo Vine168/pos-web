@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customer-facing display</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B45C7}a:hover{color:#1F3399}
+.ui{font-family:Inter,"Kantumruy Pro",system-ui,sans-serif;color:#0F172A;-webkit-font-smoothing:antialiased}
+.km{font-family:"Kantumruy Pro",Inter,sans-serif;line-height:1.6}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:#586579}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#586579}
+.card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;border:1px solid transparent;font:600 16px/1.2 Inter,"Kantumruy Pro",sans-serif;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.btn-primary{background:#2B45C7;color:#FFFFFF}
+.btn-primary:hover{background:#2439A8;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#0F172A;border-color:#CBD5E1}
+.btn-secondary:hover{background:#F8FAFC;color:#0F172A}
+.btn-ghost{background:transparent;color:#2B45C7}
+.btn-danger{background:#C62828;color:#FFFFFF}
+.btn-danger-soft{background:#FFFFFF;color:#B91C1C;border-color:#F1B5B5}
+.btn-success{background:#15803D;color:#FFFFFF}
+.btn-lg{height:64px;font-size:20px;border-radius:12px;padding:0 24px}
+.btn-sm{height:36px;padding:0 12px;font-size:14px;border-radius:8px}
+.btn:focus-visible,.chip:focus-visible,.tile:focus-visible{outline:3px solid #8DA0F0;outline-offset:2px}
+.btn[disabled]{background:#E2E8F0;color:#586579;border-color:transparent;cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;box-sizing:border-box}
+.b-success{background:#E8F6EE;color:#166534}
+.b-warning{background:#FEF3E2;color:#92400E}
+.b-danger{background:#FDECEC;color:#991B1B}
+.b-info{background:#E6F2FA;color:#075985}
+.b-neutral{background:#EEF1F5;color:#334155}
+.b-brand{background:#EEF1FD;color:#1F3399}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font:500 16px/1.2 Inter,"Kantumruy Pro",sans-serif;cursor:pointer;box-sizing:border-box;white-space:nowrap}
+.chip-on{background:#EEF1FD;border:2px solid #2B45C7;color:#1F3399;font-weight:600}
+.input{height:48px;width:100%;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:400 16px Inter,"Kantumruy Pro",sans-serif;color:#0F172A;background:#FFFFFF;box-sizing:border-box}
+.input:focus{outline:none;border-color:#2B45C7;box-shadow:0 0 0 3px #DDE3FB}
+.label{font-size:14px;font-weight:600;color:#0F172A}
+.help{font-size:13px;color:#586579}
+.tile{display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;box-sizing:border-box;cursor:pointer;font-family:inherit;color:#0F172A}
+.kbd{display:flex;align-items:center;justify-content:center;height:64px;border-radius:12px;background:#FFFFFF;border:1px solid #CBD5E1;font:600 26px Inter,sans-serif;color:#0F172A;font-variant-numeric:tabular-nums;cursor:pointer}
+.sh1{box-shadow:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.08)}
+.sh2{box-shadow:0 4px 12px rgba(15,23,42,.08),0 2px 4px rgba(15,23,42,.06)}
+.sh3{box-shadow:0 16px 40px rgba(15,23,42,.18),0 4px 12px rgba(15,23,42,.08)}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:13px;color:#586579;background:#F8FAFC;padding:10px 14px;border-bottom:1px solid #E2E8F0}
+.t td{padding:12px 14px;border-bottom:1px solid #EEF1F5;color:#0F172A;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:none}
+.r{text-align:right !important}
+</style>
+</helmet>
+<div class="ui" style="width:1280px;height:1260px;background:#E2E8F0;display:flex;flex-direction:column;gap:20px">
+<div style="width:1280px;height:800px;display:flex;background:#FFFFFF;border-radius:0;overflow:hidden">
+<div style="flex:1;padding:40px 48px;display:flex;flex-direction:column;gap:8px;background:#F8FAFC">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span style="width:44px;height:44px;border-radius:12px;background:#0F172A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700" class="km">ម</span><div style="display:flex;flex-direction:column"><span style="font-weight:700;font-size:20px">Mlob Café</span><span class="km muted" style="font-size:15px">ម្លប់ កាហ្វេ</span></div></div>
+<span class="muted" style="font-size:15px">Order #A-047 · Take away</span><div style="display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #E2E8F0"><span class="num" style="font-size:20px;font-weight:600;width:28px">2×</span><div style="flex:1;display:flex;flex-direction:column"><span class="km" style="font-size:20px;font-weight:600">កាហ្វេទឹកដោះគោទឹកកក</span><span style="font-size:16px;color:#334155">Iced Milk Coffee</span><span class="muted" style="font-size:14px">Large · 50% · Less ice</span></div><span class="num" style="font-size:20px;font-weight:600">$4.00</span></div><div style="display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #E2E8F0"><span class="num" style="font-size:20px;font-weight:600;width:28px">1×</span><div style="flex:1;display:flex;flex-direction:column"><span class="km" style="font-size:20px;font-weight:600">តែគុជស្ករត្នោត</span><span style="font-size:16px;color:#334155">Brown Sugar Bubble Tea</span><span class="muted" style="font-size:14px">Medium · 70% · Extra pearls</span></div><span class="num" style="font-size:20px;font-weight:600">$2.50</span></div><div style="display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #E2E8F0"><span class="num" style="font-size:20px;font-weight:600;width:28px">1×</span><div style="flex:1;display:flex;flex-direction:column"><span class="km" style="font-size:20px;font-weight:600">ក្រូស្សង់</span><span style="font-size:16px;color:#334155">Croissant</span><span class="muted" style="font-size:14px"></span></div><span class="num" style="font-size:20px;font-weight:600">$1.75</span></div>
+<div style="flex:1"></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="km" style="font-size:24px;font-weight:600">សរុប · Total</span><span class="num" style="font-size:40px;font-weight:700">$8.25</span></div>
+<div style="display:flex;justify-content:flex-end"><span class="num" style="font-size:24px;font-weight:600;color:#334155">៛33,000</span></div>
+</div>
+<div style="width:560px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:32px;box-sizing:border-box">
+<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span class="km" style="font-size:30px;font-weight:700">ស្កែនដើម្បីបង់ប្រាក់</span><span style="font-size:20px;color:#334155">Scan with any bank app to pay</span></div>
+<div class="sh2" style="width:400px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #E2E8F0">
+<div style="height:60px;background:#E1232E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;letter-spacing:.04em">KHQR</div>
+<div style="padding:18px 28px 4px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:600;color:#334155">MLOB CAFÉ</span><span class="num" style="font-size:30px;font-weight:700">$8.25</span></div>
+<div style="padding:16px 50px 30px;display:flex;justify-content:center"><div role="img" aria-label="KHQR payment code (sample)" style="width:300px;height:300px;display:grid;grid-template-columns:repeat(29,minmax(0,1fr));position:relative"><sc-for list="{{qrCells}}" as="c" hint-placeholder-count="841"><div style="background:{{c.bg}}"></div></sc-for></div></div></div>
+<span class="badge b-warning" style="height:36px;font-size:16px;padding:0 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="km">រង់ចាំការបង់ប្រាក់</span> · Waiting · 04:32</span>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:12px;padding:0 24px 24px"><span class="eyebrow">Other customer display states</span><div style="display:flex;gap:20px"><div style="flex:1;height:360px;border-radius:12px;overflow:hidden;background:#15803D;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+<span style="width:72px;height:72px;border-radius:36px;background:#fff;color:#15803D;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span class="km" style="font-size:34px;font-weight:700">បង់ប្រាក់រួចរាល់ · អរគុណ!</span><span style="font-size:20px">Paid. Thank you!</span><span class="num" style="font-size:18px;opacity:.9">Your pickup number is <b style="font-size:26px">47</b></span></div><div style="flex:1;height:360px;border-radius:12px;overflow:hidden;background:#0F172A;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between"><span style="font-weight:700;font-size:20px">Mlob Café</span><span class="km" style="font-size:16px;opacity:.8">ម្លប់ កាហ្វេ</span></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:14px;opacity:.75;font-weight:600;letter-spacing:.06em">NOW CALLING · <span class="km">ហៅលេខ</span></span><div style="display:flex;gap:12px" class="num"><span style="font-size:56px;font-weight:700;background:#15803D;border-radius:12px;padding:0 18px">45</span><span style="font-size:56px;font-weight:700;background:#15803D;border-radius:12px;padding:0 18px">46</span><span style="font-size:56px;font-weight:700;border:2px solid #475569;border-radius:12px;padding:0 18px;color:#CBD5E1">47</span></div><span style="font-size:15px;opacity:.75">Green = ready at the counter · outline = being made</span></div></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 1260}}'>
+class Component extends DCLogic {
+
+  qr(n, seed) {
+    let s = seed; const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    const cells = [];
+    const finder = (r, c) => {
+      const f = (R, C) => { const dr = r - R, dc = c - C; if (dr < 0 || dc < 0 || dr > 6 || dc > 6) return null;
+        if (dr === 0 || dr === 6 || dc === 0 || dc === 6) return true; if (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4) return true; return false; };
+      const a = f(0, 0); if (a !== null) return a; const b = f(0, n - 7); if (b !== null) return b; const d = f(n - 7, 0); if (d !== null) return d;
+      if ((r === 7 && (c < 8 || c > n - 9)) || (c === 7 && (r < 8 || r > n - 9)) || (r === n - 8 && c < 8) || (c === n - 8 && r < 8)) return false;
+      return undefined; };
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const f = finder(r, c); const on = f === undefined ? rnd() > 0.52 : f; cells.push({ bg: on ? '#0F172A' : 'transparent' }); }
+    return cells;
+  }
+
+  renderVals() { return { qrCells: this.qr(29, 47) }; }
+}
+</script>
+</body>
+</html>

@@ -1,35 +1,92 @@
-@import './base.css';
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/kantumruy-pro';
+@import './theme.css';
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+/* Self-hosted variable fonts (offline PWA); same stacks as tokens.json font.sans / font.khmer. */
+@theme {
+  --font-sans: 'Inter Variable', 'Kantumruy Pro Variable', system-ui, sans-serif;
+  --font-khmer: 'Kantumruy Pro Variable', 'Inter Variable', sans-serif;
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
-}
-
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
-}
-
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
-
+@layer base {
+  html,
+  body,
   #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
+    height: 100%;
   }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background: var(--color-bg-app);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  :root:lang(km) body {
+    font-family: var(--font-khmer);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-300);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  a {
+    color: var(--color-brand-600);
+  }
+
+  a:hover {
+    color: var(--color-brand-700);
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility km {
+  font-family: var(--font-khmer);
+  line-height: 1.6;
+}
+
+@utility eyebrow {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-500);
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  80% {
+    transform: translateX(4px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-8px);
+  }
+  40%,
+  60% {
+    transform: translateX(8px);
+  }
+}
+
+@utility animate-shake {
+  animation: shake 0.45s both;
 }

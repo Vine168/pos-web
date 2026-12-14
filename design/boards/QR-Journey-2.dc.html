@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QR menu cart pay status</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Kantumruy+Pro:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B45C7}a:hover{color:#1F3399}
+.ui{font-family:Inter,"Kantumruy Pro",system-ui,sans-serif;color:#0F172A;-webkit-font-smoothing:antialiased}
+.km{font-family:"Kantumruy Pro",Inter,sans-serif;line-height:1.6}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:#586579}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#586579}
+.card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;border:1px solid transparent;font:600 16px/1.2 Inter,"Kantumruy Pro",sans-serif;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.btn-primary{background:#2B45C7;color:#FFFFFF}
+.btn-primary:hover{background:#2439A8;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#0F172A;border-color:#CBD5E1}
+.btn-secondary:hover{background:#F8FAFC;color:#0F172A}
+.btn-ghost{background:transparent;color:#2B45C7}
+.btn-danger{background:#C62828;color:#FFFFFF}
+.btn-danger-soft{background:#FFFFFF;color:#B91C1C;border-color:#F1B5B5}
+.btn-success{background:#15803D;color:#FFFFFF}
+.btn-lg{height:64px;font-size:20px;border-radius:12px;padding:0 24px}
+.btn-sm{height:36px;padding:0 12px;font-size:14px;border-radius:8px}
+.btn:focus-visible,.chip:focus-visible,.tile:focus-visible{outline:3px solid #8DA0F0;outline-offset:2px}
+.btn[disabled]{background:#E2E8F0;color:#586579;border-color:transparent;cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;box-sizing:border-box}
+.b-success{background:#E8F6EE;color:#166534}
+.b-warning{background:#FEF3E2;color:#92400E}
+.b-danger{background:#FDECEC;color:#991B1B}
+.b-info{background:#E6F2FA;color:#075985}
+.b-neutral{background:#EEF1F5;color:#334155}
+.b-brand{background:#EEF1FD;color:#1F3399}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font:500 16px/1.2 Inter,"Kantumruy Pro",sans-serif;cursor:pointer;box-sizing:border-box;white-space:nowrap}
+.chip-on{background:#EEF1FD;border:2px solid #2B45C7;color:#1F3399;font-weight:600}
+.input{height:48px;width:100%;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:400 16px Inter,"Kantumruy Pro",sans-serif;color:#0F172A;background:#FFFFFF;box-sizing:border-box}
+.input:focus{outline:none;border-color:#2B45C7;box-shadow:0 0 0 3px #DDE3FB}
+.label{font-size:14px;font-weight:600;color:#0F172A}
+.help{font-size:13px;color:#586579}
+.tile{display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;box-sizing:border-box;cursor:pointer;font-family:inherit;color:#0F172A}
+.kbd{display:flex;align-items:center;justify-content:center;height:64px;border-radius:12px;background:#FFFFFF;border:1px solid #CBD5E1;font:600 26px Inter,sans-serif;color:#0F172A;font-variant-numeric:tabular-nums;cursor:pointer}
+.sh1{box-shadow:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.08)}
+.sh2{box-shadow:0 4px 12px rgba(15,23,42,.08),0 2px 4px rgba(15,23,42,.06)}
+.sh3{box-shadow:0 16px 40px rgba(15,23,42,.18),0 4px 12px rgba(15,23,42,.08)}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:13px;color:#586579;background:#F8FAFC;padding:10px 14px;border-bottom:1px solid #E2E8F0}
+.t td{padding:12px 14px;border-bottom:1px solid #EEF1F5;color:#0F172A;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:none}
+.r{text-align:right !important}
+.src{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;box-sizing:border-box}
+.src-qr{border-color:#2B45C7;background:#EEF1FD;color:#1F3399}
+
+.cust{font-family:Inter,"Kantumruy Pro","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:#0F172A}
+.zh{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",Inter,sans-serif;line-height:1.55}
+</style>
+</helmet>
+<div class="ui" style="width:1330px;height:1060px;background:#E2E8F0;padding:32px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">QR menu · customer journey 2/3</span><span style="font-size:14px;color:#334155;max-width:1200px;line-height:1.5">Payment confirms itself, just like at the register. The order reaches the POS and kitchen only after the bank confirms (pay-now shops) or straight away (pay-at-counter shops).</span></div><div style="display:flex;gap:40px"><div style="display:flex;flex-direction:column;gap:12px;flex:none"><span style="font-size:15px;font-weight:600;color:#0F172A;width:390px">4 · Cart & checkout (shop setting: pay now)</span><div class="cust" style="width:390px;height:844px;background:#F8FAFC;display:flex;flex-direction:column;position:relative;overflow:hidden;border-radius:24px;border:1px solid #CBD5E1;flex:none"><header style="background:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #E2E8F0;flex:none">
+<span class="km" style="background:{{accent}};color:#FFFFFF;width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">ម</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25"><span style="font-weight:700;font-size:15px">Mlob Café</span><span class="muted" style="font-size:12px">Table 5 · Dine in</span></span>
+<button class="btn btn-secondary btn-sm" aria-label="Language" style="height:40px;padding:0 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>EN</button></header>
+<div style="flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column"><div style="padding:14px 16px;display:flex;align-items:center;gap:8px;background:#fff;border-bottom:1px solid #E2E8F0"><a href="#" class="btn btn-ghost btn-sm" style="padding:0;color:#0F172A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="m15 6-6 6 6 6"/></svg>Menu</a><span style="flex:1;text-align:center;font-weight:700;font-size:17px;margin-right:56px">Your order</span></div>
+<div style="flex:1;overflow:hidden;padding:0 16px;background:#fff;display:flex;flex-direction:column"><div style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #EEF1F5;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:16px">Iced Milk Coffee</span><span class="muted" style="font-size:13px">Large · Sugar 50% · Less ice</span><a href="#" style="font-size:13px">Edit</a></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="num" style="font-weight:600">$4.00</span><div style="display:flex;align-items:center;border:1px solid #CBD5E1;border-radius:10px;height:40px"><button aria-label="Fewer" style="width:40px;height:38px;border:0;background:transparent;color:#0F172A;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14"/></svg></button><span class="num" style="width:20px;text-align:center;font-weight:600">2</span><button aria-label="More" style="width:40px;height:38px;border:0;background:transparent;color:#0F172A;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div><div style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #EEF1F5;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:16px">Taro Milk Tea</span><span class="muted" style="font-size:13px">Medium · 70% · Extra pearls</span><a href="#" style="font-size:13px">Edit</a></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="num" style="font-weight:600">$2.50</span><div style="display:flex;align-items:center;border:1px solid #CBD5E1;border-radius:10px;height:40px"><button aria-label="Fewer" style="width:40px;height:38px;border:0;background:transparent;color:#0F172A;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg></button><span class="num" style="width:20px;text-align:center;font-weight:600">1</span><button aria-label="More" style="width:40px;height:38px;border:0;background:transparent;color:#0F172A;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
+<label style="display:flex;flex-direction:column;gap:6px;padding-top:14px"><span class="label">Note for the shop</span><input class="input" placeholder="e.g. Bring the drinks together"></label>
+<div style="display:flex;flex-direction:column;gap:6px;padding:16px 0" class="num"><div style="display:flex;justify-content:space-between;font-size:14px"><span class="muted">3 items</span><span>$6.50</span></div><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:700;font-size:17px">Total</span><span class="num" style="display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap"><span style="font-size:24px;font-weight:700;color:#0F172A">$6.50</span><span style="font-size:16px;font-weight:500;color:#586579">៛26,000</span></span></div></div>
+<div style="display:flex;gap:10px;align-items:center;background:#F8FAFC;border-radius:12px;padding:12px;font-size:13px;color:#334155"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#2B45C7;flex:none"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/></svg><span>This shop asks you to pay now by KHQR. Your order is sent once payment is confirmed.</span></div>
+<div style="flex:1"></div><div style="padding:14px 0 18px"><a href="QR-Journey-2.dc.html" class="btn" style="background:{{accent}};color:#FFFFFF;height:60px;width:100%;font-size:18px;border-radius:14px;justify-content:space-between;padding:0 18px;text-decoration:none"><span>Place order &amp; pay</span><span class="num" style="font-weight:600;opacity:.9">$6.50</span></a></div></div></div></div></div><div style="display:flex;flex-direction:column;gap:12px;flex:none"><span style="font-size:15px;font-weight:600;color:#0F172A;width:390px">5 · KHQR on the phone</span><div class="cust" style="width:390px;height:844px;background:#F8FAFC;display:flex;flex-direction:column;position:relative;overflow:hidden;border-radius:24px;border:1px solid #CBD5E1;flex:none"><header style="background:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #E2E8F0;flex:none">
+<span class="km" style="background:{{accent}};color:#FFFFFF;width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">ម</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25"><span style="font-weight:700;font-size:15px">Mlob Café</span><span class="muted" style="font-size:12px">Table 5 · Paying</span></span>
+<button class="btn btn-secondary btn-sm" aria-label="Language" style="height:40px;padding:0 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>EN</button></header>
+<div style="flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column"><div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:18px 20px;gap:14px;background:#fff">
+<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span class="muted" style="font-size:14px">Order QR #23 · Table 5</span><span class="num" style="font-size:32px;font-weight:700">$6.50</span><span class="num muted" style="font-size:15px">≈ ៛26,000</span></div>
+<div style="width:290px;border-radius:16px;overflow:hidden;border:1px solid #E2E8F0" class="sh2"><div style="height:48px;background:#E1232E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;letter-spacing:.04em">KHQR</div><div style="padding:18px 25px 22px;display:flex;justify-content:center"><div role="img" aria-label="KHQR payment code (sample)" style="width:240px;height:240px;display:grid;grid-template-columns:repeat(25,minmax(0,1fr));position:relative"><sc-for list="{{qrCells}}" as="c" hint-placeholder-count="625"><div style="background:{{c.bg}}"></div></sc-for></div></div></div>
+<span class="badge b-warning" style="height:32px;font-size:14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Waiting for payment · 04:41</span>
+<a href="#" class="btn" style="background:{{accent}};color:#FFFFFF;width:100%;height:60px;border-radius:14px;font-size:17px;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Open in my banking app</a>
+<span class="muted" style="font-size:13px;text-align:center;line-height:1.5">On this phone? Tap the button above. On another phone? Screenshot this QR or scan it. We confirm automatically — don’t close this page.</span>
+<a href="#" style="font-size:14px">Pay at the counter instead</a></div></div></div></div><div style="display:flex;flex-direction:column;gap:12px;flex:none"><span style="font-size:15px;font-weight:600;color:#0F172A;width:390px">6 · Auto-confirmed → order status</span><div class="cust" style="width:390px;height:844px;background:#F8FAFC;display:flex;flex-direction:column;position:relative;overflow:hidden;border-radius:24px;border:1px solid #CBD5E1;flex:none"><header style="background:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #E2E8F0;flex:none">
+<span class="km" style="background:{{accent}};color:#FFFFFF;width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">ម</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25"><span style="font-weight:700;font-size:15px">Mlob Café</span><span class="muted" style="font-size:12px">Table 5</span></span>
+<button class="btn btn-secondary btn-sm" aria-label="Language" style="height:40px;padding:0 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>EN</button></header>
+<div style="flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column"><div style="flex:1;display:flex;flex-direction:column;padding:24px 20px;gap:18px;background:#fff">
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span style="width:64px;height:64px;border-radius:32px;background:#15803D;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg></span><span style="font-size:22px;font-weight:700">Paid · order sent</span><span class="num muted" style="font-size:14px">$6.50 by KHQR · 10:52 · Ref 6F2K-9310</span></div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700">Order QR #23</span><span class="badge b-neutral"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="7" width="18" height="7" rx="2"/><path d="M7 14v5M17 14v5"/></svg>Table 5</span></div>
+<ol aria-label="Order progress" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0">
+<li style="display:flex;gap:12px;align-items:flex-start"><span style="display:flex;flex-direction:column;align-items:center"><span style="width:28px;height:28px;border-radius:14px;background:#15803D;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg></span><span style="width:2px;height:26px;background:#15803D"></span></span><span style="display:flex;flex-direction:column"><span style="font-weight:600">Received</span><span class="muted num" style="font-size:13px">10:52</span></span></li>
+<li aria-current="step" style="display:flex;gap:12px;align-items:flex-start"><span style="display:flex;flex-direction:column;align-items:center"><span  style="background:{{accent}};color:#FFFFFF;width:28px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span style="width:2px;height:26px;background:#CBD5E1"></span></span><span style="display:flex;flex-direction:column"><span style="font-weight:600">Preparing</span><span class="muted" style="font-size:13px">About 6 min</span></span></li>
+<li style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:14px;border:2px solid #CBD5E1;box-sizing:border-box"></span><span style="display:flex;flex-direction:column"><span style="font-weight:600;color:#586579">Served to Table 5</span></span></li></ol></div>
+<div style="flex:1"></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><button class="btn btn-secondary" style="height:56px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Call staff</button><button class="btn btn-secondary" style="height:56px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"/></svg>Order more</button></div>
+<span class="muted" style="font-size:12px;text-align:center">Keep this page open or bookmark it to follow your order.</span></div></div></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent": {"editor": "color", "default": "#2B45C7", "options": ["#2B45C7", "#1F6F4A", "#9A3412", "#6D28D9"]}, "$preview": {"width": 1330, "height": 1060}}'>
+class Component extends DCLogic {
+
+  qr(n, seed) {
+    let s = seed; const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    const cells = [];
+    const finder = (r, c) => {
+      const f = (R, C) => { const dr = r - R, dc = c - C; if (dr < 0 || dc < 0 || dr > 6 || dc > 6) return null;
+        if (dr === 0 || dr === 6 || dc === 0 || dc === 6) return true; if (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4) return true; return false; };
+      const a = f(0, 0); if (a !== null) return a; const b = f(0, n - 7); if (b !== null) return b; const d = f(n - 7, 0); if (d !== null) return d;
+      if ((r === 7 && (c < 8 || c > n - 9)) || (c === 7 && (r < 8 || r > n - 9)) || (r === n - 8 && c < 8) || (c === n - 8 && r < 8)) return false;
+      return undefined; };
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const f = finder(r, c); const on = f === undefined ? rnd() > 0.52 : f; cells.push({ bg: on ? '#0F172A' : 'transparent' }); }
+    return cells;
+  }
+
+  renderVals() { return { accent: this.props.accent ?? '#2B45C7', qrCells: this.qr(25, 23) }; }
+}
+</script>
+</body>
+</html>
