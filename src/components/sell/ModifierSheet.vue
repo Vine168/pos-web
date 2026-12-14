@@ -25,15 +25,20 @@ const { t } = useI18n()
 const device = useDevice()
 
 const variants = computed(() => props.product.variants.filter((v) => v.active).sort((a, b) => a.sort - b.sort))
+// In the item's own order (BO-Product-Edit "Shown in this order on the POS sheet").
 const groups = computed<ModifierGroup[]>(() =>
   props.product.modifier_group_ids
     .map((id) => device.modifierGroups.get(id))
-    .filter((g): g is ModifierGroup => !!g && g.modifiers.some((m) => m.active))
-    .sort((a, b) => a.sort - b.sort),
+    .filter((g): g is ModifierGroup => !!g && g.modifiers.some((m) => m.active)),
 )
+/** The shop's default options, picked already on a new line (up to each group's limit). */
+const defaultsOf = (g: ModifierGroup) => {
+  const all = g.modifiers.filter((m) => m.active && m.is_default)
+  return g.max_select > 0 ? all.slice(0, g.max_select) : all
+}
 
 const variantId = ref<number | null>(props.initial?.variantId ?? variants.value[0]?.id ?? null)
-const picked = ref<Set<number>>(new Set(props.initial?.modifierIds ?? []))
+const picked = ref<Set<number>>(new Set(props.initial?.modifierIds ?? groups.value.flatMap((g) => defaultsOf(g).map((m) => m.id))))
 const notes = ref(props.initial?.notes ?? '')
 const qty = ref(props.initial?.qty ?? 1)
 const tried = ref(false)
@@ -41,6 +46,11 @@ const tried = ref(false)
 const minOf = (g: ModifierGroup) => Math.max(g.min_select, g.required ? 1 : 0)
 const countIn = (g: ModifierGroup) => g.modifiers.filter((m) => picked.value.has(m.id)).length
 const rule = (g: ModifierGroup) => {
+  const base = pickRule(g)
+  const defaults = defaultsOf(g)
+  return defaults.length ? `${base} · ${t('modifiers.shopDefault', { name: defaults.map((m) => tr(m.name)).join(', ') })}` : base
+}
+const pickRule = (g: ModifierGroup) => {
   const min = minOf(g)
   const max = g.max_select
   if (max === 1) return t('modifiers.pickOne')

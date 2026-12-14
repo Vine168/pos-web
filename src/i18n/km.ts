@@ -235,6 +235,7 @@ const km: Messages = {
     from: 'ចាប់ពី {price}',
     pickOne: 'ជ្រើស ១',
     pickUpTo: 'រហូតដល់ {n}',
+    shopDefault: 'លំនាំដើមហាង {name}',
     pickBetween: 'ជ្រើស {min}–{max}',
     pickAtLeast: 'ជ្រើសយ៉ាងហោចណាស់ {n}',
     size: 'ទំហំ',

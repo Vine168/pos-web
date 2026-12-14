@@ -106,6 +106,8 @@ export interface Modifier {
   name: Translated
   price_usd_cents: number
   price_khr: number | null
+  /** Picked already when the sheet opens (older caches lack the field). */
+  is_default?: boolean
   sort: number
   active: boolean
 }

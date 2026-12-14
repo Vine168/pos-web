@@ -232,6 +232,7 @@ const en = {
     from: 'from {price}',
     pickOne: 'Pick 1',
     pickUpTo: 'Up to {n}',
+    shopDefault: 'shop default {name}',
     pickBetween: 'Pick {min}–{max}',
     pickAtLeast: 'Pick at least {n}',
     size: 'Size',
