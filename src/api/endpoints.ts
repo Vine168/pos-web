@@ -1,5 +1,6 @@
 import { http } from './client'
 import type {
+  MoveItemsInput,
   Bootstrap,
   Branch,
   Device,
@@ -85,6 +86,12 @@ export const api = {
   async sync(operations: SyncOperation[]) {
     const { data } = await http.post<{ results: SyncResult[]; server_time: string }>('/sync', { operations }, { timeout: 30_000 })
     return data.results
+  },
+
+  /** Merge / split by item: whole lines move to another (or a new) unpaid order. Online only. */
+  async moveItems(orderId: string, body: MoveItemsInput) {
+    const { data } = await http.post<{ data: Order; target: Order }>(`/orders/${orderId}/move-items`, body)
+    return data
   },
 
   async tables() {

@@ -23,7 +23,7 @@ const cashier = computed(() => {
 <template>
   <Teleport to="body">
   <div id="print-root" aria-hidden="true">
-    <ReceiptPaper v-if="print.job?.kind === 'receipt' && order" :order="order" :tender="print.job.tender" :cashier="cashier" />
+    <ReceiptPaper v-if="print.job?.kind === 'receipt' && order" :order="order" :tender="print.job.tender" :bill="print.job.bill" :cashier="cashier" />
     <KitchenTicketPaper v-else-if="print.job?.kind === 'kitchen' && order" :order="order" />
     <ShiftReportPaper v-else-if="print.job?.kind === 'shift'" :shift="print.job.shift" :staff="print.job.staff" :device="print.job.device" />
   </div>

@@ -11,7 +11,7 @@ export interface ReceiptTender {
 }
 
 export type PrintJob =
-  | { kind: 'receipt'; orderId: string; tender?: ReceiptTender | null }
+  | { kind: 'receipt'; orderId: string; tender?: ReceiptTender | null; bill?: boolean }
   | { kind: 'kitchen'; orderId: string }
   | { kind: 'shift'; shift: Shift; staff: string; device: string }
 

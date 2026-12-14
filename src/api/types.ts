@@ -385,6 +385,14 @@ export interface SaveOrderInput {
   items: SaveOrderItemInput[]
 }
 
+export interface MoveItemsInput {
+  item_ids: string[]
+  target_order_id?: string
+  new_order_id?: string
+  table_id?: number | null
+  version?: number | null
+}
+
 export interface PaymentInput {
   id: string
   method: PaymentMethod

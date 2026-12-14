@@ -9,7 +9,7 @@ import type { ReceiptTender } from '@/stores/print'
 import { useDevice } from '@/stores/device'
 
 /** POS-Done receipt preview (300px paper). Also what prints. */
-const props = defineProps<{ order: OrderView; tender?: ReceiptTender | null; cashier?: string | null }>()
+const props = defineProps<{ order: OrderView; tender?: ReceiptTender | null; cashier?: string | null; bill?: boolean }>()
 const { t } = useI18n()
 const device = useDevice()
 
@@ -32,6 +32,7 @@ const tenderLabel = computed(() => (props.tender && props.tender.method !== 'cas
       <span v-if="device.branch?.receipt_header" class="whitespace-pre-line">{{ device.branch.receipt_header }}</span>
     </div>
     <div class="border-t border-dashed border-receipt-rule" />
+    <span v-if="bill" class="text-center text-[15px] font-bold">{{ t('receipt.bill') }}</span>
     <div class="flex justify-between gap-2"><span>{{ t('receipt.order') }}</span><span class="num"><b>{{ order.displayNumber ?? '—' }}</b> · {{ t(`orderType.${order.type}`) }}</span></div>
     <div v-if="table" class="flex justify-between gap-2"><span>{{ t('receipt.table') }}</span><span>{{ table }}</span></div>
     <div class="flex justify-between gap-2"><span class="num">{{ date.toLocaleDateString('en-GB') }}</span><span class="num">{{ formatTime(date) }}</span></div>
@@ -67,7 +68,7 @@ const tenderLabel = computed(() => (props.tender && props.tender.method !== 'cas
     </template>
     <span class="text-center text-ink-600">{{ formatRate(order.rate) }}</span>
     <div class="border-t border-dashed border-receipt-rule" />
-    <span class="text-center font-semibold">{{ t('receipt.thanks') }}</span>
+    <span v-if="!bill" class="text-center font-semibold">{{ t('receipt.thanks') }}</span>
     <span v-if="device.branch?.receipt_footer" class="text-center whitespace-pre-line text-ink-600">{{ device.branch.receipt_footer }}</span>
   </div>
 </template>

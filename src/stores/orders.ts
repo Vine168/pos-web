@@ -3,6 +3,7 @@ import { computed, ref, shallowRef, triggerRef } from 'vue'
 import { api } from '@/api/endpoints'
 import { ApiError } from '@/api/client'
 import type {
+  MoveItemsInput,
   Approval,
   Order,
   OrderItem,
@@ -411,6 +412,31 @@ export const useOrders = defineStore('orders', () => {
     return save(inputFrom(order, { send_to_kitchen: true }))
   }
 
+  /**
+   * Merge tables / split a bill by item (online only): whole lines move to
+   * `target_order_id` or a new order. Both orders come back from the server.
+   */
+  async function moveItems(sourceId: string, body: Omit<MoveItemsInput, 'version'>): Promise<{ source: OrderView; target: OrderView }> {
+    const sync = useSync()
+    await sync.flush(true)
+    const pending = await Promise.all([sourceId, body.target_order_id].filter((x): x is string => !!x).map((id) => sync.outbox.hasPending(id)))
+    if (pending.some(Boolean)) throw new ApprovalNeedsOnline()
+    let result: { data: Order; target: Order }
+    try {
+      result = await api.moveItems(sourceId, { ...body, version: get(sourceId)?.version ?? null })
+      sync.markOnline()
+    } catch (e) {
+      if (e instanceof ApiError && e.isNetwork) {
+        sync.markOffline()
+        throw new ApprovalNeedsOnline()
+      }
+      throw e
+    }
+    await applyServer(result.data)
+    await applyServer(result.target)
+    return { source: get(result.data.id)!, target: get(result.target.id)! }
+  }
+
   function voidOrder(orderId: string, reason: string, approval: Approval | null) {
     return sendWithApproval('order.void', orderId, { reason, ...(approval ? { approval } : {}) })
   }
@@ -443,6 +469,7 @@ export const useOrders = defineStore('orders', () => {
     sendToKitchen,
     pay,
     voidOrder,
+    moveItems,
     refund,
     onRemoteChange,
   }
