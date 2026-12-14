@@ -24,6 +24,8 @@ export const useCustomerDisplay = defineStore('customerDisplay', () => {
       type: order.type,
       lines: order.lines
         .filter((l) => l.kitchenStatus !== 'cancelled')
+        // Items the shop keeps off the customer display (e.g. staff extras); the total still counts them.
+        .filter((l) => l.productId == null || device.productById.get(l.productId)?.show_on_customer_display !== false)
         .map((l) => ({
           qty: l.qty,
           name: l.name,

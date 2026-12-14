@@ -94,6 +94,10 @@ export interface Product {
   sort: number
   variants: Variant[]
   modifier_group_ids: number[]
+  /** Kitchen tickets leave it out when false (older caches lack the field). */
+  send_to_kitchen?: boolean
+  /** The customer display leaves the line out when false. */
+  show_on_customer_display?: boolean
   updated_at: string | null
 }
 
