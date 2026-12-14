@@ -129,6 +129,16 @@ export const useSync = defineStore('sync', () => {
     await flush(true)
   }
 
+  /** Staff remove a refused change; the server copy of its order is loaded back. */
+  async function discard(seq: number): Promise<boolean> {
+    const entry = await db.outbox.get(seq)
+    const removed = await outbox.discard(seq)
+    await refreshCounts()
+    if (removed && entry?.order_id) await useOrders().fetch(entry.order_id).catch(() => null)
+    if (removed) void flush()
+    return removed
+  }
+
   return {
     online,
     syncing,
@@ -146,6 +156,7 @@ export const useSync = defineStore('sync', () => {
     enqueue,
     entries,
     retry,
+    discard,
     markOnline,
     markOffline,
     refreshCounts,
