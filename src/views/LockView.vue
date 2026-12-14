@@ -38,7 +38,8 @@ const busy = ref(false)
 const shopMenu = ref(false)
 const confirmUnpair = ref(false)
 
-const people = computed(() => device.staff)
+// Kitchen staff don't sign in on a till (BO-Staff); kitchen screens need no PIN.
+const people = computed(() => device.staff.filter((s) => s.role !== 'kitchen'))
 const backOffice = import.meta.env.VITE_BACK_OFFICE_URL || '/office'
 
 const pin = usePinEntry(async (value) => {
