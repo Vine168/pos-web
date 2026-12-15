@@ -48,6 +48,9 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
+      // Dev only: lets a phone or tablet open the app by the computer's Bonjour
+      // name (e.g. http://my-mac.local:5173), which survives Wi-Fi IP changes.
+      allowedHosts: ['.local'],
       proxy: {
         // Dev only: the Laravel API (pos-backend, docker compose on :8001).
         '/api': { target: api, changeOrigin: true },
