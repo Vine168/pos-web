@@ -5,6 +5,8 @@ export interface RealtimeEvents {
   'order.updated': { order: OrderSummary }
   'payment.confirmed': { payment: Pick<Payment, 'id' | 'order_id' | 'method' | 'status' | 'amount_usd_cents'> & Record<string, unknown>; order?: OrderSummary }
   'kitchen.updated': Record<string, unknown>
+  /** Support asked for a resync (Admin-Client "Force resync"): one device, or every device when null. */
+  'device.resync': { device_id: number | null }
   connected: boolean
 }
 

@@ -6,7 +6,7 @@ import { bus, type RealtimeEvents } from './bus'
 let echo: Echo<'reverb'> | null = null
 let channelName: string | null = null
 
-const EVENTS: (keyof RealtimeEvents)[] = ['order.created', 'order.updated', 'payment.confirmed', 'kitchen.updated']
+const EVENTS: (keyof RealtimeEvents)[] = ['order.created', 'order.updated', 'payment.confirmed', 'kitchen.updated', 'device.resync']
 
 /**
  * Branch channel `private-tenant.{t}.branch.{b}` on Laravel Reverb, authorised

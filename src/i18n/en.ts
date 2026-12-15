@@ -59,6 +59,8 @@ const en = {
     syncing: 'Syncing {n}…',
     failed: '{n} sale couldn’t sync | {n} sales couldn’t sync',
     offlineToast: 'You’re offline. Sales are saved on this device.',
+    resynced: 'Support refreshed this device: menu, tables and settings are up to date.',
+    resyncFailed: 'Support asked for a refresh, but the server can’t be reached. It will sync when back online.',
   },
   pair: {
     title: 'Set up this device',

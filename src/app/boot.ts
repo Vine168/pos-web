@@ -104,6 +104,15 @@ function startRealtime(): void {
   bus.on('payment.confirmed', ({ payment }) => {
     if (forRegister()) void useOrders().fetch(payment.order_id)
   })
+  bus.on('device.resync', ({ device_id }) => {
+    if (device_id !== null && device_id !== device.device?.id) return
+    void (async () => {
+      const sync = useSync()
+      await sync.flush(true)
+      await device.refresh(true)
+      useToast().show(i18n.global.t('connection.resynced'), { icon: 'sync' })
+    })().catch(() => useToast().show(i18n.global.t('connection.resyncFailed'), { tone: 'warning', icon: 'alert' }))
+  })
   bus.on('connected', (up) => {
     if (up) useSync().markOnline()
   })
