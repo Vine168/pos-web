@@ -512,6 +512,9 @@ const km: Messages = {
     kitchenOffline: 'មិនអាចទាក់ទងបញ្ជីផ្ទះបាយបានទេ។ កំពុងបង្ហាញបញ្ជីចុងក្រោយ។',
   },
   qr: {
+    calledStaff: '{place} កំពុងហៅបុគ្គលិក',
+    calledBill: '{place} សុំវិក្កយបត្រ',
+    openTables: 'តុ',
     newOrder: 'ការបញ្ជាទិញ QR ថ្មី',
     view: 'មើល',
     acceptSend: 'ទទួល និងផ្ញើ',

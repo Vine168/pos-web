@@ -509,6 +509,9 @@ const en = {
     kitchenOffline: 'Can’t reach the kitchen list. Showing the last one we had.',
   },
   qr: {
+    calledStaff: '{place} is calling staff',
+    calledBill: '{place} asks for the bill',
+    openTables: 'Tables',
     newOrder: 'New QR order',
     view: 'View',
     acceptSend: 'Accept & send',

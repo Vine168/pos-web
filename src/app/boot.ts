@@ -1,8 +1,10 @@
 import type { Router } from 'vue-router'
 import { configureApi } from '@/api/client'
+import { chime } from '@/core/chime'
 import { currentLocale, i18n } from '@/i18n'
 import { connectRealtime, disconnectRealtime } from '@/realtime/echo'
 import { bus } from '@/realtime/bus'
+import { router } from '@/router'
 import { useCart } from '@/stores/cart'
 import { useDevice } from '@/stores/device'
 import { useOrders } from '@/stores/orders'
@@ -103,6 +105,17 @@ function startRealtime(): void {
   })
   bus.on('payment.confirmed', ({ payment }) => {
     if (forRegister()) void useOrders().fetch(payment.order_id)
+  })
+  bus.on('table.called', ({ kind, place }) => {
+    // Registers and waiter phones; kitchen screens don't take calls.
+    if (!forRegister()) return
+    chime()
+    const waiter = useSession().waiterMode
+    useToast().show(i18n.global.t(kind === 'bill' ? 'qr.calledBill' : 'qr.calledStaff', { place }), {
+      tone: 'warning',
+      icon: kind === 'bill' ? 'bill' : 'bell',
+      action: { label: i18n.global.t('qr.openTables'), run: () => void router.push({ name: waiter ? 'waiter' : 'tables' }) },
+    })
   })
   bus.on('device.resync', ({ device_id }) => {
     if (device_id !== null && device_id !== device.device?.id) return

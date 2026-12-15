@@ -7,6 +7,8 @@ export interface RealtimeEvents {
   'kitchen.updated': Record<string, unknown>
   /** Support asked for a resync (Admin-Client "Force resync"): one device, or every device when null. */
   'device.resync': { device_id: number | null }
+  /** QR menu "Call staff" / "Request bill" from a table. */
+  'table.called': { kind: 'staff' | 'bill'; qr_code_id: number; table_id: number | null; place: string; at: string }
   connected: boolean
 }
 
