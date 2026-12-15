@@ -29,6 +29,25 @@ export interface TenantSettings {
   tax_inclusive: boolean
   service_charge_bp: number
   cashier_discount_limit_bp: number
+  name_km?: string | null
+  logo_url?: string | null
+  /** Which product name shows first (Settings › Language). */
+  names_first?: 'km' | 'en'
+  vat_registered?: boolean
+  /** BO-Receipt. Missing on older servers: the defaults apply. */
+  receipt?: Partial<ReceiptSettings>
+}
+
+export interface ReceiptSettings {
+  paper_width: 58 | 80
+  language: 'km_en' | 'km' | 'en'
+  show_logo: boolean
+  show_rate: boolean
+  show_riel: boolean
+  show_vat: boolean
+  show_modifiers: boolean
+  /** Shop footer; a branch's own receipt_footer wins. */
+  footer: string | null
 }
 
 export interface Branch {
